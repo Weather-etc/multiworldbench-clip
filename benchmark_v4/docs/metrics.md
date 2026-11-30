@@ -81,13 +81,39 @@ Each checkpoint tests action success and cross-view agreement about block count 
 
 ## Shared-state persistence
 
-At frame 180, require both the operator's expected state change and the returning observer's expected state change:
+The [50-case configuration](../configs/shared_world/persistence50.json) uses 5 scenes, 5 block materials, and 2 operations (placement and destruction). Alpha is the returning observer; Bravo is the operator. Both initially observe the marked target cell. Alpha turns away, Bravo changes one block and then turns away, and Alpha returns to inspect the updated state.
 
-```text
+### Timing and viewing distance
+
+Each case specifies 181 frames at 20 fps (9.05 seconds of video). Frame ranges below are zero-based and half-open; seconds are nominal offsets on the action schedule.
+
+| Phase | Frames | Time (s) |
+| --- | --- | --- |
+| Both observe the target | [0, 20) | 0–1 |
+| Alpha turns away by a configured 110 degrees | [20, 40) | 1–2 |
+| Alpha holds its away-facing direction | [40, 145) | 2–7.25 |
+| Bravo places once, or holds attack for destruction | [55, 56) / [55, 95) | 2.75–2.80 / 2.75–4.75 |
+| Bravo observes the settled result | [95, 105) | 4.75–5.25 |
+| Bravo turns away by a configured 110 degrees | [105, 125) | 5.25–6.25 |
+| Both hold their away-facing directions | [125, 145) | 6.25–7.25 |
+| Alpha turns back toward its initial viewing direction | [145, 165) | 7.25–8.25 |
+| Alpha observes the target again | [165, 181) | 8.25–9.05 |
+
+The Alpha hold overlaps Bravo's operation and turn. The configured away-facing hold is **5.25 seconds** for Alpha and **1 second** for both players simultaneously. These are action-stage intervals, not frame-by-frame measurements of when the target disappears or reappears in a generated video. Actual visibility and return alignment depend on the rollout's response to the camera inputs.
+
+Both players keep fixed positions: this is an **in-place turn-and-return**, not a walk-away experiment. The horizontal distances from the player positions to the target cell center are approximately **6.84 block units for Alpha** and **3.67 for Bravo**, computed from the released coordinates. Alpha's configured displacement between initial observation and return is **zero**. The suite does not vary the hold interval or travel distance across cases.
+
+### Evidence and score interpretation
+
+The designated evidence frames are 18 (initial observation), 100 (operator after the action), and 180 (returning observer). Compare Bravo's frames 18 and 100, and Alpha's frames 18 and 180, as two labelled before/after pairs. The colored cross and its center cell must be clearly visible in both images of each pair; otherwise that pair fails the visibility gate.
+
+Judge the expected transition of one full block at the marked cell: empty to the specified block for placement, or the specified block to empty for destruction. The [judge prompt](../controller/multiworldbench_v3/metrics/shared_state_persistence.py) instructs the evaluator to ignore overall scene quality, lighting, HUD, particles, dropped items, and background outside the target area. Minor texture differences alone are not the criterion for failure.
+
+~~~text
 case = 100 × operator_change × returning_observer_change
-```
+~~~
 
-The suite macro-averages placement and destruction.
+The suite macro-averages placement and destruction. This is an **end-to-end shared-state persistence score, not a pure forgetting rate**. A low score can reflect an unsuccessful initial operation, failed cross-view transfer, incorrect return alignment, visual degradation, or loss of the updated state. Fixed viewing positions and a full-block target reduce distance and fine-texture confounds, but do not isolate these causes. Attribution specifically to forgetting requires checking successful state creation, actual target absence and a valid return view, with matched always-visible controls or interval variations for stronger evidence; those controls are not part of this released suite.
 
 ## Cross-view structural coherence
 

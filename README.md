@@ -13,6 +13,10 @@
 > [!NOTE]
 > This repository releases the V4 evaluation protocol, task configurations, prompts, portable scoring entry points, and regression tests. Recorded or generated videos, model weights, training code, and server-specific capture or inference orchestration are not included.
 
+## Recent updates
+
+- **2026-11-30:** Clarified the [state-persistence protocol](benchmark_v4/docs/metrics.md#shared-state-persistence), including turn-away intervals, fixed viewing distances, evidence frames, and interpretation of low scores. This documentation update does not change the evaluation code, case configurations, or reported results. See the [changelog](CHANGELOG.md).
+
 ## ✨ Highlights
 
 <table align="center">
