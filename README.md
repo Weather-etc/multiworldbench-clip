@@ -42,15 +42,17 @@
 
 ### Coverage Map
 
+Select a task suite to open its V4 case configurations. For the files needed to run each evaluation, see the [input and evidence contracts](benchmark_v4/docs/inputs.md).
+
 | Track | Task suite | Cases | Evaluated capabilities |
 | --- | --- | ---: | --- |
-| Navigation | Matched navigation | 180 | Control isolation; coordination fairness |
-| Navigation | Cross-view motion | 20 | Cross-view motion consistency |
-| Shared world | Shared-state interaction | 120 | State synchronization |
-| Shared world | Shared-state persistence | 50 | State persistence |
-| Shared world | Building reveal | 75 | Structural consistency; spatial reasoning |
-| Shared world | Concurrent placement | 30 | Race-condition consistency |
-| Revisit | Delayed cross-player revisit | 20 | Style consistency; building-identity consistency |
+| Navigation | [Matched navigation](benchmark_v4/configs/navigation180/cases.json) | 180 | Control isolation; coordination fairness |
+| Navigation | [Cross-view motion](benchmark_v4/configs/cross_view20/cases.json) | 20 | Cross-view motion consistency |
+| Shared world | [Shared-state interaction](benchmark_v4/configs/shared_world/synchronization120.json) | 120 | State synchronization |
+| Shared world | [Shared-state persistence](benchmark_v4/configs/shared_world/persistence50.json) | 50 | State persistence |
+| Shared world | [Building reveal](benchmark_v4/configs/shared_world/building75.json) | 75 | Structural consistency; spatial reasoning |
+| Shared world | [Concurrent placement](benchmark_v4/configs/shared_world/race30.json) | 30 | Race-condition consistency |
+| Revisit | [Delayed cross-player revisit](benchmark_v4/configs/revisit/handoff20.json) | 20 | Style consistency; building-identity consistency |
 | **Total** | **Seven task suites** | **495** | **Ten capabilities** |
 
 Single-agent control consistency is additionally used as an eligibility diagnostic for navigation isolation.
