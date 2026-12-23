@@ -6,7 +6,7 @@ import numpy as np
 REPO=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(REPO))
 from controller.multiworldbench_v3.engines.control_isolation_pose import score_fixed_target_control_isolation, stable_idle_bounds
-from controller.multiworldbench_v3.metrics.coordination_fairness import score_case,trajectory_response
+from controller.multiworldbench_v3.metrics.coordination_fairness import score_case,trajectory_response,score_time_aligned,NATE_VERSION
 MODELS=('gt','solaris','gamma','mineworld')
 def longest_run(mask):
     best=(0,0); start=None
@@ -59,7 +59,7 @@ def sparse_error(ref,trial,channel):
     if channel=='translation':return float(np.linalg.norm(q-p,axis=1).mean()/max(np.linalg.norm(np.diff(p,axis=0),axis=1).sum(),DEFAULT_NORMALIZATION_FLOORS[channel]))
     return float(rotation_magnitude(np.einsum('nji,njk->nik',r,s)).mean()/max(np.deg2rad(rotation_steps(r).sum()),np.deg2rad(DEFAULT_NORMALIZATION_FLOORS[channel])))
 
-def main(run, calibration_path=None, apply_calibration=True, estimator="dpvo", all_models=False, consistency_threshold=0.60, output_dir=None, estimates_root=None, selected_models=None, pose_gap_seconds=0.0):
+def main(run, calibration_path=None, apply_calibration=True, estimator="dpvo", all_models=False, consistency_threshold=0.60, output_dir=None, estimates_root=None, selected_models=None, pose_gap_seconds=0.0, fairness="nate"):
     calibration=json.loads(calibration_path.read_text()) if calibration_path else None
     models=tuple(selected_models) if selected_models else (("gt",) if calibration and not all_models else MODELS)
     specs=json.loads((run/'cases.json').read_text())['cases']
@@ -163,7 +163,7 @@ def main(run, calibration_path=None, apply_calibration=True, estimator="dpvo", a
                 except ValueError as ex:directions.setdefault(target,{}).update(score=None,status='not_evaluable',reason=str(ex))
             values=[x['score'] for x in directions.values()]
             item['metrics']['control_isolation']={'score':min(values) if all(x is not None for x in values) else None,'status':'numeric' if all(x is not None for x in values) else 'not_evaluable','directions':directions,'aggregation':'min target directions, partner conditions, translation and rotation'}
-            distributions={};windows=[];discarded=[];action_channels={}
+            pairs={};distributions={};windows=[];discarded=[];action_channels={}
             for lo,hi in spec['fairness_windows']:
                 if calibration_failure:continue
                 if calibration_spec and [lo,hi] in calibration_spec['excluded_score_windows']:continue
@@ -184,6 +184,8 @@ def main(run, calibration_path=None, apply_calibration=True, estimator="dpvo", a
                         noise[role]=sparse_rate(poses[role],ni)
                 except ValueError as exc:
                     discarded.append({'original':[lo,hi],'reason':'fairness response gate lacks valid idle baseline: '+str(exc)});continue
+                if fairness == "nate":
+                    pairs.setdefault(label, []).append((poses["alpha"][a:b], poses["bravo"][a:b]))
                 action_channels[label]=channels
                 distributions.setdefault(label,{r:[] for r in actions})
                 for role in actions:
@@ -192,7 +194,10 @@ def main(run, calibration_path=None, apply_calibration=True, estimator="dpvo", a
                     response['response_thresholds']={'translation':max(noise[role]['translation']*duration,.01),'rotation':max(noise[role]['rotation']*duration,.1)}
                     distributions[label][role].append(response)
                 windows.append({'original':[lo,hi],'used':[a,b],'action':label})
-            result=score_case({'action_distributions':distributions,'action_channels':action_channels,'trajectory_geometry':'world_y_ground_plane' if estimator=='mcv' else '3d_unregistered_gravity'}) if distributions else {'score':None,'status':'not_evaluable','reason':'没有有效相同动作窗口'}
+            if fairness == "nate":
+                result = score_time_aligned(pairs, distributions, action_channels)
+            else:
+                result=score_case({'action_distributions':distributions,'action_channels':action_channels,'trajectory_geometry':'world_y_ground_plane' if estimator=='mcv' else '3d_unregistered_gravity'}) if distributions else {'score':None,'status':'not_evaluable','reason':'没有有效相同动作窗口'}
             result['used_windows']=windows;result['discarded_windows']=discarded;result['raw_action_distributions']=distributions;item['metrics']['coordination_fairness']=result
             row['models'][model]=item
         rows.append(row)
@@ -210,12 +215,18 @@ def main(run, calibration_path=None, apply_calibration=True, estimator="dpvo", a
     payload={'case_count':len(specs),'summary':summary,'common_case_comparison':common,'cases':rows,'cases_sha256':source_hash,'policy':{'valid':'finite pose AND (initialized OR preinit retained pose later optimized); never initialized => all invalid','window':'isolation: at least3 common valid offsets across4 repetitions; original action progress and elapsed time preserved; fairness: contiguous jointly valid run minimum3','noise':'case-configured initial_static_range if provided, otherwise last1s idle; commanded-channel reference at or below max(measured noise,response floor) receives numeric zero when pose and noise evidence are sufficient; uncommanded channel is still scored using denominator floors, without a motion-response gate; fewer than3 valid noise frames => not_evaluable; treatment not gated','scale':('GT heldout calibration, isotropic translation only; mirror entity reference is not exact rendered camera; pure rotation cases unchanged; diagnostic only' if calibration else 'independent arbitrary monocular scale; uncalibrated A/B distance; diagnostic only'),'case_mutations':False,'isolation_formula':'per condition: clip(1-mean(two reference-to-condition normalized profile errors),0,1); minimum across translation,rotation,partner conditions,target roles; no baseline subtraction; repeated command progress collapsed keeping last observation'},'score_units':'case scores0-100; summary0-1'}
     payload['estimator']=estimator
     from controller.multiworldbench_v3.metrics.coordination_fairness import SCORING_VERSION
-    payload['scoring_versions']={'coordination_fairness':SCORING_VERSION,'control_isolation':'direct_error_target_only_explicit_noise_both_channels_min_v6_motion_failure_zero'}
+    payload['scoring_versions']={'coordination_fairness':NATE_VERSION if fairness == 'nate' else SCORING_VERSION,'control_isolation':'direct_error_target_only_explicit_noise_both_channels_min_v6_motion_failure_zero'}
     payload['score_code_sha256']={str(p.relative_to(REPO)):digest(p) for p in [
-        Path(__file__),REPO/'controller/multiworldbench_v3/metrics/coordination_fairness.py',
+        Path(__file__),REPO/'controller/multiworldbench_v3/metrics/single_agent_control_consistency.py',REPO/'controller/multiworldbench_v3/metrics/coordination_fairness.py',
         REPO/'controller/multiworldbench_v3/engines/control_isolation_pose.py']}
     payload['policy']['fairness']='only recorded-command channels; minimum A/B response fraction gate above duration-scaled observed idle noise; SO3 path plus angular travel; minimum active feature/channel score after response gating'
 
+    if fairness == 'nate':
+        payload['policy']['fairness'] = (
+            'Same-time local 3D pose errors divided by mean path length or angular travel '
+            '(floors 0.5 units, 10 degrees), clipped at 1 per window. Average window '
+            'similarities per commanded channel, multiply by minimum A/B response rate, '
+            'then average active channels and actions.')
     payload['policy']['single_agent_control_consistency']={'definition':'WBench repeated trajectory cnATE translation+rotation','threshold':consistency_threshold,'threshold_status':'provisional_mwb_policy','failure':'not_evaluable; never zero or perfect'}
     if estimator=='mcv':payload['policy']['scale']='known-map PnP metric coordinates; no extra GT motion scaling';payload['policy']['valid']='successful current-frame official MCV PnP with finite pose; no interpolation';payload['policy']['point_replenishment']=True
     if pose_gap_seconds > 0:
