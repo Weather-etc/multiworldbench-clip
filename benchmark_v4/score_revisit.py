@@ -51,7 +51,7 @@ def score_evidence(cases, evidence, base_dir):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--cases",type=Path,default=Path(__file__).parent/"configs/revisit/handoff20.json")
+    p.add_argument("--cases",type=Path,default=Path(__file__).parent/"configs/revisit/handoff100.json")
     p.add_argument("--evidence",type=Path,required=True)
     p.add_argument("--output",type=Path,required=True)
     a = p.parse_args()

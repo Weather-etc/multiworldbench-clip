@@ -15,13 +15,15 @@
 
 ## Recent updates
 
+- The [coverage map](#coverage-map) now includes 675 configurations across seven suites. The 180 additions cover cross-view motion, concurrent placement and delayed revisit.
+
 - **2026-11-30:** Clarified the [state-persistence protocol](benchmark_v4/docs/metrics.md#shared-state-persistence), including turn-away intervals, fixed viewing distances, evidence frames, and interpretation of low scores. This documentation update does not change the evaluation code, case configurations, or reported results. See the [changelog](CHANGELOG.md).
 
 ## ✨ Highlights
 
 <table align="center">
   <tr>
-    <td width="25%" align="center">🧪<br><strong>495</strong><br><sub>case configurations</sub></td>
+    <td width="25%" align="center">🧪<br><strong>675</strong><br><sub>case configurations</sub></td>
     <td width="25%" align="center">🗂️<br><strong>7</strong><br><sub>task suites</sub></td>
     <td width="25%" align="center">🎯<br><strong>10</strong><br><sub>capabilities</sub></td>
     <td width="25%" align="center">🧭<br><strong>3</strong><br><sub>evaluation tracks</sub></td>
@@ -42,18 +44,18 @@
 
 ### Coverage Map
 
-Select a task suite to open its V4 case configurations. For the files needed to run each evaluation, see the [input and evidence contracts](benchmark_v4/docs/inputs.md).
+The 675 unique cases cover navigation (280), shared world (295) and revisit (100). Select a task suite to open its V4 case configurations. For the files needed to run each evaluation, see the [input and evidence contracts](benchmark_v4/docs/inputs.md).
 
 | Track | Task suite | Cases | Evaluated capabilities |
 | --- | --- | ---: | --- |
 | Navigation | [Matched navigation](benchmark_v4/configs/navigation180/cases.json) | 180 | Control isolation; coordination fairness |
-| Navigation | [Cross-view motion](benchmark_v4/configs/cross_view20/cases.json) | 20 | Cross-view motion consistency |
+| Navigation | [Cross-view motion](benchmark_v4/configs/cross_view100/cases.json) | 100 | Cross-view motion consistency |
 | Shared world | [Shared-state interaction](benchmark_v4/configs/shared_world/synchronization120.json) | 120 | State synchronization |
 | Shared world | [Shared-state persistence](benchmark_v4/configs/shared_world/persistence50.json) | 50 | State persistence |
 | Shared world | [Building reveal](benchmark_v4/configs/shared_world/building75.json) | 75 | Structural consistency; spatial reasoning |
-| Shared world | [Concurrent placement](benchmark_v4/configs/shared_world/race30.json) | 30 | Race-condition consistency |
-| Revisit | [Delayed cross-player revisit](benchmark_v4/configs/revisit/handoff20.json) | 20 | Style consistency; building-identity consistency |
-| **Total** | **Seven task suites** | **495** | **Ten capabilities** |
+| Shared world | [Concurrent placement](benchmark_v4/configs/shared_world/race50.json) | 50 | Race-condition consistency |
+| Revisit | [Delayed cross-player revisit](benchmark_v4/configs/revisit/handoff100.json) | 100 | Style consistency; building-identity consistency |
+| **Total** | **Seven task suites** | **675** | **Ten capabilities** |
 
 Single-agent control consistency is additionally used as an eligibility diagnostic for navigation isolation.
 
@@ -113,7 +115,9 @@ The examples below compare paired views across **Engine GT**, **Solaris Multipla
   <img src="docs/assets/demos/figure16_delayed_revisit.gif" width="1000" alt="Style and building-identity consistency under delayed revisit for case MWB3-R-H09P">
 </p>
 
-## 📊 Core Results
+## 📊 Core Results (original 495 cases)
+
+The table reports the original paper results. Its sample counts and scores predate the 675-case configuration and subsequent protocol changes.
 
 Scores are reported on a 0–100 scale; higher is better. Track averages weight their constituent capabilities equally, and the overall average weights all ten capabilities equally.
 
@@ -231,7 +235,7 @@ python score_shared_world.py --suite synchronization \
 
 ```bash
 python judge_jobs.py --suite revisit \
-  --cases configs/revisit/handoff20.json \
+  --cases configs/revisit/handoff100.json \
   --jobs /path/to/revisit_jobs.json \
   --checkpoint /path/to/Qwen2.5-VL \
   --device cuda:0 \

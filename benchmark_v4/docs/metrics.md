@@ -151,13 +151,13 @@ error = mean |distance(generated initial, generated return)
 style score = 100 × max(0, 1 − error / 0.25)
 ```
 
-GT scoring uses an independent native repeat as the evaluated pair. For each independence group take the minimum of the P/C role-swapped case scores, then average the ten groups.
+GT scoring uses an independent native repeat as the evaluated pair. For each independence group take the minimum of the P/C role-swapped case scores, then average the 50 groups.
 
 ## Revisit identity consistency
 
 The VLM receives original GT initial/return images and the evaluated initial/return images together. It judges `gt_same_building` and `generated_same_building` as strict binary integers. Identity allows viewpoint, lighting, scale, and minor texture differences, but an unrecognizable building does not pass.
 
-A case passes only if all evaluated identity judgments pass. The GT identity bit is reported as a diagnostic and does not replace the evaluated bit. As for style, take the P/C minimum within each group and average the ten groups.
+A case passes only if all evaluated identity judgments pass. The GT identity bit is reported as a diagnostic and does not replace the evaluated bit. As for style, take the P/C minimum within each group and average the 50 groups.
 
 ## Evidence failures and aggregation
 

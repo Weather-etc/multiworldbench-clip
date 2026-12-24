@@ -35,8 +35,13 @@ def frame(v,n,model):
  x,y,x2,y2=box;im=im[y:y2,x:x2];im=cv2.cvtColor(im,cv2.COLOR_BGR2RGB)
  return Image.fromarray(im).resize((896,398)),{'video_frames':count,'source_size':[w,h],'crop':box,'frame':n,'judge_size':[896,398]}
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--run',type=Path,required=True);ap.add_argument('--model',required=True,choices=['gt','solaris','gamma','mineworld']);ap.add_argument('--judge-model',type=Path,help='Local Cosmos-Reason1-7B weights');ap.add_argument('--device',type=int,default=0);ap.add_argument('--output-dir',type=Path);ap.add_argument('--cached-only',action='store_true');a=ap.parse_args();R=a.run;out=a.output_dir or R/'results'/a.model
- cases=json.loads((R/'cases.json').read_text())['cases'];pending=[]
+ ap=argparse.ArgumentParser()
+ ap.add_argument('--cases',type=Path,help='Override run cases.json with a case configuration')
+ ap.add_argument('--run',type=Path,required=True);ap.add_argument('--model',required=True,choices=['gt','solaris','gamma','mineworld']);ap.add_argument('--judge-model',type=Path,help='Local Cosmos-Reason1-7B weights');ap.add_argument('--device',type=int,default=0);ap.add_argument('--output-dir',type=Path);ap.add_argument('--cached-only',action='store_true');a=ap.parse_args();R=a.run;out=a.output_dir or R/'results'/a.model
+ case_file=a.cases or R/'cases.json'
+ if a.cases is None and not case_file.exists():
+  case_file=Path(__file__).resolve().parents[3]/'configs/cross_view100/cases.json'
+ cases=json.loads(case_file.read_text())['cases'];pending=[]
  for c in cases:
   for role in ['A','B']:
    p=out/'judgments'/f'{c["id"]}_{role}.json'

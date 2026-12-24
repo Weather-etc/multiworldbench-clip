@@ -35,12 +35,12 @@ The released image geometry maps native 1280×720 footage to the common 640×352
 
 ```text
 run/
-  cases.json                         # configs/cross_view20/cases.json
+  cases.json                         # configs/cross_view100/cases.json
   native/CASE_ID/{alpha,bravo}_gt.mp4
   models/MODEL/interaction/CASE_ID/{alpha,bravo}_generated.mp4
 ```
 
-This is a separate 20-case suite: five scenes × four lateral-motion sequences. Native streams have 80 frames at 20 fps. The scorer selects frames 10 and 60 from each role. It expects the released full-frame layouts and applies the following fixed crops before resizing to 896×398:
+The 100 cases span 40 scenes with 25 cases per actor and movement direction combination. The scorer uses an explicit `--cases` path first, then the run’s own `cases.json` if present, then the 100-case configuration. Native streams have 80 frames at 20 fps. The scorer selects frames 10 and 60 from each role. It expects the released full-frame layouts and applies the following fixed crops before resizing to 896×398:
 
 | Source | Crop box (left, top, right, bottom) |
 | --- | --- |
@@ -109,7 +109,7 @@ The helper requires `frames/MODEL/CASE_ID/alpha_NNN.png`, at 480×320, for frame
 
 ## Revisit evidence
 
-The 20 cases are ten role-swapped P/C pairs. The ID judge job has four images in order: original GT initial observer, original GT delayed observer's return, generated initial observer, generated return. The other observer has a 3.5-second hidden interval. Revisit jobs do not need a checkpoint frame field.
+The 100 cases form 50 role-swapped P/C pairs. The ID judge job has four images in order: original GT initial observer, original GT delayed observer's return, generated initial observer, generated return. The other observer has a 3.5-second hidden interval. Revisit jobs do not need a checkpoint frame field.
 
 Combine the judge's ID outputs with the style image pairs:
 
@@ -134,7 +134,7 @@ Combine the judge's ID outputs with the style image pairs:
 }
 ```
 
-Supply all 20 cases with their original `independence_group` and P/C mapping from the configuration. For native GT evaluation, the `generated_*` fields refer to an **independent native repeat**, while `gt_*` remain the original native reference. A self-comparison is not that protocol.
+Supply all 100 cases with their original `independence_group` and P/C mapping from the configuration. For native GT evaluation, the `generated_*` fields refer to an **independent native repeat**, while `gt_*` remain the original native reference. A self-comparison is not that protocol.
 
 ## Coverage and errors
 

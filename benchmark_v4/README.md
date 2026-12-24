@@ -1,6 +1,6 @@
 # MultiWorldBench evaluation release
 
-This directory contains navigation V4 and the latest shared-world and revisit evaluators exported on 2026-10-08. Run the commands below **from this directory**: the internal `controller.multiworldbench_v3` namespace is retained for source provenance, although these entry points implement the released V4 protocol.
+This directory contains navigation V4 and the latest shared-world and revisit evaluators for the 675-case release. Run the commands below **from this directory**: the internal `controller.multiworldbench_v3` namespace is retained for source provenance, although these entry points implement the released V4 protocol.
 
 ## Install
 
@@ -43,7 +43,7 @@ Isolation always evaluates translation and rotation and takes their minimum. Its
 ## Navigation: cross-view translation
 
 ```bash
-python score_cross_view.py --run /path/to/cross_view_run --model solaris \
+python score_cross_view.py --cases configs/cross_view100/cases.json --run /path/to/cross_view_run --model solaris \
   --judge-model /path/to/Cosmos-Reason1-7B --device 0 \
   --output-dir /path/to/cross_view_scores
 ```
@@ -84,7 +84,7 @@ Merge the projected-area and camera-angle scores into each case's `geometry` evi
 ## Revisit consistency
 
 ```bash
-python judge_jobs.py --suite revisit --cases configs/revisit/handoff20.json \
+python judge_jobs.py --suite revisit --cases configs/revisit/handoff100.json \
   --jobs /path/to/revisit_jobs.json --checkpoint /path/to/Qwen2.5-VL \
   --device cuda:0 --max-new-tokens 100 --output-dir /path/to/id_judgments
 
@@ -92,12 +92,12 @@ python score_revisit.py --evidence /path/to/revisit_evidence.json \
   --output /path/to/revisit_scores.json
 ```
 
-Combine the identity judgments with paths to the original GT and generated initial/return images using the [revisit evidence schema](docs/inputs.md). The 20 cases form 10 P/C groups. The final style and identity scores take the minimum within each group and then average groups. GT style evaluation compares an independent native repeat with the original GT pair; comparing a pair with itself is not the GT protocol.
+Combine the identity judgments with paths to the original GT and generated initial/return images using the [revisit evidence schema](docs/inputs.md). The 100 cases form 50 role-swapped P/C groups. The final style and identity scores take the minimum within each group and then average groups. GT style evaluation compares an independent native repeat with the original GT pair; comparing a pair with itself is not the GT protocol.
 
 ## Configuration and provenance
 
-[configs](configs/) contains the 180 navigation, 20 cross-view, 120 synchronization, 50 persistence, 75 building, 30 race, and 20 revisit cases. The synchronization suite incorporates the latest 40 replacements; the original and replacement configurations are retained for provenance. The navigation suite includes 178 original cases and two accepted replacements.
+[configs](configs/) contains the 180 navigation, 100 cross-view, 120 synchronization, 50 persistence, 75 building, 50 race, and 100 revisit cases. The [50 concurrent placement cases](configs/shared_world/race50.json) include 20 new cases with scene identifiers and target coordinates. The new scene records omit full construction geometry. The synchronization suite incorporates the latest 40 replacements; the original and replacement configurations are retained for provenance. The navigation suite includes 178 original cases and two accepted replacements.
 
-[PROVENANCE.json](PROVENANCE.json) records source hashes **before** portability adaptations and removal of server-specific paths/status. Original numerical scoring, prompts, and actions are preserved. Portable entry points add explicit inputs, strict validation, and reproducible output paths; they do not bundle capture or world-model inference.
+[PROVENANCE.json](PROVENANCE.json) records source hashes **before** portability adaptations and removal of server-specific paths/status. For previous runs, select the original cases explicitly with `--cases` and one of `configs/cross_view20/cases.json`, `configs/shared_world/race30.json` or `configs/revisit/handoff20.json`. Portable entry points add explicit inputs, strict validation, and reproducible output paths; they do not bundle capture or world-model inference.
 
 Scores may use 0–1 in summaries and 0–100 in metric details. Read the field names; do not treat missing scores as zeros. Actual recording visibility needs review in addition to numerical trajectory/angle checks.

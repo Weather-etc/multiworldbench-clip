@@ -14,7 +14,7 @@ SUITES = {
     "synchronization": ("synchronization120.json", (60,70,80)),
     "persistence": ("persistence50.json", (180,)),
     "building": ("building75.json", (80,100,120)),
-    "race": ("race30.json", (60,80,100)),
+    "race": ("race50.json", (60,80,100)),
 }
 
 def score_evidence(suite, cases, evidence):

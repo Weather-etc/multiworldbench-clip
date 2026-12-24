@@ -91,5 +91,26 @@
   "controller/multiworldbench_v3/metrics/control_isolation.py": {
     "source_sha256": "a96197e16d103edddce498deefc36f56969bc487db02ba936d669d9cc540d5b8",
     "source": "latest controller"
+  },
+  "configs/cross_view100/cases.json": {
+    "base": "configs/cross_view20/cases.json",
+    "source": "faraway00/MultiWorldBench/extra180/cross_view-*.zip",
+    "added_cases": 80,
+    "index_sha256": "902a232d8ed2e921adf2c850820ac0bf806d0fb24bc7d54c48d5c0ad5c329bdb",
+    "config_sha256": "582a15f381a096145a363ee73ec64667b69ac37ad63fff0966174bf5504ad024"
+  },
+  "configs/revisit/handoff100.json": {
+    "base": "configs/revisit/handoff20.json",
+    "source": "faraway00/MultiWorldBench/extra180/revisit-*.zip",
+    "added_cases": 80,
+    "index_sha256": "902a232d8ed2e921adf2c850820ac0bf806d0fb24bc7d54c48d5c0ad5c329bdb",
+    "config_sha256": "ee49c0b68a83a2da7d47b1ed56da67a8f18b48e02b188b9951f78deadab6b3b2"
+  },
+  "configs/shared_world/race50.json": {
+    "base": "configs/shared_world/race30.json",
+    "source": "faraway00/MultiWorldBench/extra180/concurrent-*.zip",
+    "added_cases": 20,
+    "index_sha256": "902a232d8ed2e921adf2c850820ac0bf806d0fb24bc7d54c48d5c0ad5c329bdb",
+    "config_sha256": "79cd315ffd66d1eb3b700bb24a88c9e2452b8f62b5f5ab0c34ee7f409282ace5"
   }
 }
