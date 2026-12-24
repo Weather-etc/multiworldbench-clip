@@ -24,7 +24,8 @@
   },
   "controller/multiworldbench_v3/metrics/shared_state_persistence.py": {
     "source_sha256": "4756ca3d63417ad302e0582c50aa02029b70050d7a2f9da305389ca00c1cd069",
-    "source": "latest controller"
+    "source": "latest controller",
+    "return_visibility_sha256": "53b5d15fe3d07bdead0e0c5b012d0a7a2c0ef1ed3669dc640ebb64fc273899ef"
   },
   "controller/multiworldbench_v3/metrics/building_reveal.py": {
     "source_sha256": "2310e633834dc9c86c7057f87cf618c324901f229c47bdad8d632196b0a974cf",
@@ -60,7 +61,8 @@
   },
   "configs/shared_world/persistence50.json": {
     "source_sha256": "a43f50c52083e8ff49cd8805362bb66fe0c94c643c505469addd5f016ef9c7e7",
-    "note": "machine-specific gt_run/native_root removed"
+    "note": "machine-specific gt_run/native_root removed",
+    "return_visibility_sha256": "bd49e20e98d6eee148591d6d41d39a157eaa327ca918f5dd8da0d3509ebc0548"
   },
   "configs/shared_world/building75.json": {
     "source_sha256": "7d6dfe6f5733e00894aed423679b1a50ff3681b94e62e19d6d2df732f2d0314c",

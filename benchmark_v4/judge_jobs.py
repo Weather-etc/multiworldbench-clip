@@ -65,6 +65,8 @@ def prepare(suite, cases, jobs, base):
             raise ValueError(f"{jid}: expected {COUNTS[suite]} ordered images")
         digests=[hashlib.sha256(p.read_bytes()).hexdigest() for p in paths]
         payload={"suite":suite,"job":job,"prompt":prompt,"image_sha256":digests}
+        if suite == "persistence":
+            payload["return_prompt"] = persistence.RETURN_PROMPT
         digest=hashlib.sha256(json.dumps(payload,sort_keys=True).encode()).hexdigest()
         prepared.append((job,paths,prompt,validate,digest))
     return prepared
@@ -80,6 +82,7 @@ def main():
     p.add_argument("--max-attempts",type=int,choices=(1,2),default=2)
     p.add_argument("--max-new-tokens",type=int,default=512)
     p.add_argument("--max-pixels",type=int,default=384*28*28)
+    p.add_argument("--fp16",action="store_true",help="Use float16 for checkpoints requiring it, including AWQ")
     p.add_argument("--cached-only",action="store_true")
     a=p.parse_args()
     cases=json.loads(a.cases.read_text())["cases"]
@@ -92,6 +95,8 @@ def main():
                 p.error(f'{case["case_id"]}: jobs must contain every checkpoint exactly once')
     generation={"do_sample":False,"seed":12345,
         "max_new_tokens":a.max_new_tokens,"max_pixels":a.max_pixels}
+    if a.fp16:
+        generation["dtype"]="float16"
     checkpoint=str(a.checkpoint.resolve()) if a.checkpoint else None
     pending=[];records=[]
     for item in prepared:
@@ -118,31 +123,39 @@ def main():
         from qwen_vl_utils import process_vision_info
         torch.manual_seed(12345);torch.set_num_threads(4)
         model=Qwen2_5_VLForConditionalGeneration.from_pretrained(
-            checkpoint,torch_dtype=torch.bfloat16,device_map={"":a.device},attn_implementation="sdpa").eval()
+            checkpoint,torch_dtype=torch.float16 if a.fp16 else torch.bfloat16,device_map={"":a.device},attn_implementation="sdpa").eval()
         processor=AutoProcessor.from_pretrained(checkpoint,max_pixels=a.max_pixels)
         for job,paths,prompt,validate,digest in pending:
             images=[]
             for path in paths:
                 with Image.open(path) as im:
                     images.append(im.convert("RGB"))
-            attempts=[];output=None
-            for attempt in range(a.max_attempts):
-                suffix="" if attempt==0 else "\nThe previous response did not match the JSON schema. Return only the requested JSON fields and allowed values."
-                messages=[{"role":"user","content":[{"type":"text","text":prompt+suffix}]+[
-                    {"type":"image","image":im} for im in images]}]
-                text=processor.apply_chat_template(messages,tokenize=False,add_generation_prompt=True)
-                image_inputs,video_inputs=process_vision_info(messages)
-                inputs=processor(text=[text],images=image_inputs,videos=video_inputs,padding=True,return_tensors="pt").to(model.device)
-                with torch.inference_mode():
-                    ids=model.generate(**inputs,max_new_tokens=a.max_new_tokens,do_sample=False)
-                raw=processor.batch_decode(ids[:,inputs.input_ids.shape[1]:],skip_special_tokens=True)[0]
-                try:
-                    output=parse(raw,validate);error=None
-                except ValueError as exc:
-                    error=str(exc)
-                attempts.append({"raw":raw,"format_error":error})
-                if output is not None:
-                    break
+            attempts=[]
+            def ask(prompt, images, validate):
+                for attempt in range(a.max_attempts):
+                    suffix="" if attempt==0 else "\nThe previous response did not match the JSON schema. Return only the requested JSON fields and allowed values."
+                    messages=[{"role":"user","content":[{"type":"text","text":prompt+suffix}]+[
+                        {"type":"image","image":im} for im in images]}]
+                    text=processor.apply_chat_template(messages,tokenize=False,add_generation_prompt=True)
+                    image_inputs,video_inputs=process_vision_info(messages)
+                    inputs=processor(text=[text],images=image_inputs,videos=video_inputs,padding=True,return_tensors="pt").to(model.device)
+                    with torch.inference_mode():
+                        ids=model.generate(**inputs,max_new_tokens=a.max_new_tokens,do_sample=False)
+                    raw=processor.batch_decode(ids[:,inputs.input_ids.shape[1]:],skip_special_tokens=True)[0]
+                    try:
+                        output=parse(raw,validate);error=None
+                    except ValueError as exc:
+                        error=str(exc)
+                    attempts.append({"prompt":prompt,"raw":raw,"format_error":error})
+                    if output is not None:
+                        return output
+                return None
+            if a.suite == "persistence":
+                region=ask(persistence.RETURN_PROMPT, persistence.return_views(images[1]), persistence.validate_return)
+                change=ask(prompt, images, persistence.validate_change)
+                output=validate({**region, **change}) if region and change else None
+            else:
+                output=ask(prompt, images, validate)
             saved={"job_id":job["job_id"],"case_id":job["case_id"],
                 "frame":job.get("frame"),"suite":a.suite,"input_sha256":digest,
                 "checkpoint":checkpoint,"prompt":prompt,"images":[str(x) for x in paths],

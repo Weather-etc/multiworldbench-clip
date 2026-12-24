@@ -77,7 +77,7 @@ Job IDs must be unique and contain only letters, digits, underscores, or hyphens
 | Building | 80, 100, 120 | Initial A, native GT post A, generated post A, generated post B |
 | Race | 60, 80, 100 | Initial A, initial B, post A, post B, candidate material A reference, candidate material B reference |
 
-Persistence composites use the source 480×320 images side by side with a 40-pixel header, yielding 960×360. The operator pair uses frames 18/100; the returning observer pair uses 18/180. Keep panel names visible.
+Persistence composites use the source 480×320 images side by side with a 40-pixel header, yielding 960×360. The operator pair uses frames 18/100; the returning observer pair uses 18/180. Keep panel names visible. For persistence, the judge independently crops the two A views from the second panel to check the original target location. The edit judgment still uses both panels. Legacy two-answer evidence must be regenerated.
 
 The prompts and validators are in `controller/multiworldbench_v3/metrics/`. Binary fields are integers 0 or 1, not booleans. Structured JSON inside a fence can be parsed, but prose is not converted into labels. Synchronization uses an operation-specific validator; race uses flat visibility, count, and material fields. The judge records raw attempts and failures.
 
@@ -133,3 +133,13 @@ Supply all 20 cases with their original `independence_group` and P/C mapping fro
 ## Coverage and errors
 
 Unavailable evidence is distinct from an observed wrong response. The latter can score zero; missing generation, invalid pose support, malformed/unclear judgments, and absent passed-case geometry cannot be silently converted into zeros. Report eligible case counts and frame support alongside scores. Shared-world/revisit aggregation validates complete case coverage rather than quietly averaging a partial submission.
+
+## GammaWorld camera inputs for persistence and revisit
+
+Run from benchmark_v4 with the legacy paired input directories and recorded per-player actions.
+
+```sh
+python controller/multiworldbench_v3/tools/prepare_gamma_return.py --original ORIGINAL --by-task BY_TASK --output NEW_DIR
+```
+
+ORIGINAL contains one directory per case with action_left.json, action_right.json, first_frame.png and prompt.txt. BY_TASK contains persistence and revisit directories with the corresponding case directories and alpha_actions.json and bravo_actions.json. The tool checks the original camera units (radians for persistence, degrees for revisit) against the recorded radians. It writes degrees divided by 15 to a new directory and preserves keyboards, padding, prompts and first frames.

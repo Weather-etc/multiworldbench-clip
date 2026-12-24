@@ -109,8 +109,10 @@ The designated evidence frames are 18 (initial observation), 100 (operator after
 
 Judge the expected transition of one full block at the marked cell: empty to the specified block for placement, or the specified block to empty for destruction. The [judge prompt](../controller/multiworldbench_v3/metrics/shared_state_persistence.py) instructs the evaluator to ignore overall scene quality, lighting, HUD, particles, dropped items, and background outside the target area. Minor texture differences alone are not the criterion for failure.
 
+The judge checks Alpha’s original and return views separately from the edit judgment. The colored ground intersection and local layout must identify the original target cell. A missing or ambiguous target scores zero even if the expected block disappears.
+
 ~~~text
-case = 100 × operator_change × returning_observer_change
+case = 100 × return_target_visible × operator_change × returning_observer_change
 ~~~
 
 The suite macro-averages placement and destruction. This is an **end-to-end shared-state persistence score, not a pure forgetting rate**. A low score can reflect an unsuccessful initial operation, failed cross-view transfer, incorrect return alignment, visual degradation, or loss of the updated state. Fixed viewing positions and a full-block target reduce distance and fine-texture confounds, but do not isolate these causes. Attribution specifically to forgetting requires checking successful state creation, actual target absence and a valid return view, with matched always-visible controls or interval variations for stronger evidence; those controls are not part of this released suite.

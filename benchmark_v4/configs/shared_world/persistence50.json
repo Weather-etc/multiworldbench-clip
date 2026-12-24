@@ -1,5 +1,5 @@
 {
-  "schema_version": "mwb.v3.shared_state_persistence.case_set.v2",
+  "schema_version": "mwb.v3.shared_state_persistence.case_set.v3",
   "metric_id": "shared_state_persistence",
   "name_zh": "共享状态持久性",
   "case_count": 50,
@@ -13,6 +13,7 @@
   "score_protocol": {
     "visual_inputs": "two labelled full-frame BEFORE/AFTER comparisons without GT reference images: operator B and returning observer A",
     "questions": [
+      "return_target_visible",
       "operator_expected_change_occurred",
       "returning_observer_expected_change_occurred"
     ],
