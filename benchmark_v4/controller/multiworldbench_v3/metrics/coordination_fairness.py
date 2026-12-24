@@ -292,3 +292,48 @@ def aggregate_cases(rows: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
         "definition": "A/B action-conditioned navigation-response distribution similarity",
         **aggregate_numeric_cases(family_rows),
     }
+
+
+NATE_VERSION = "fairness.v4.time_aligned_symmetric_nate.v1"
+
+
+def score_time_aligned(pairs, distributions, channels):
+    """Compare synchronous local trajectories, preserving the existing response gate."""
+    from .single_agent_control_consistency import score_case as compare
+
+    base = dict(metric_id="coordination_fairness", scoring_version=NATE_VERSION,
+                ranking_ready=False)
+    rows = []
+    for label, windows in sorted(pairs.items()):
+        errors = []
+        for a, b in windows:
+            if len(a) != len(b):
+                raise ValueError("Fairness requires synchronized poses")
+            # Use only the symmetric errors, never the solo eligibility threshold.
+            result = compare({"reference_poses": [a, b]})
+            if result["score"] is None:
+                return dict(base, score=None, status="not_evaluable", reason=result["reason"])
+            errors.append({k: result[k] for k in ("cnATE_t", "cnATE_r", "sample_count")})
+        scores, gates = {}, {}
+        for channel, key, feature in (("translation", "cnATE_t", "path_length"),
+                                      ("rotation", "cnATE_r", "angular_path_deg")):
+            if not channels[label][channel]:
+                continue
+            gate = {}
+            for role in ROLES:
+                samples = distributions[label][role]
+                if len(samples) != len(errors):
+                    raise ValueError("Missing response evidence for paired window")
+                gate[role] = [bool(s[feature] > s["response_thresholds"][channel])
+                              for s in samples]
+            gates[channel] = gate
+            fraction = min(sum(v)/len(v) for v in gate.values())
+            scores[channel] = 100 * (1 - arithmetic_mean([e[key] for e in errors])) * fraction
+        if not scores:
+            return dict(base, score=None, status="not_evaluable", reason="No active channel")
+        rows.append(dict(action=label, score=arithmetic_mean(list(scores.values())),
+                         channel_scores=scores, response_gate=gates, window_errors=errors))
+    if not rows:
+        return dict(base, score=None, status="not_evaluable", reason="No valid shared window")
+    return dict(base, score=arithmetic_mean([r["score"] for r in rows]),
+                status="diagnostic_unranked", components={"actions": rows})

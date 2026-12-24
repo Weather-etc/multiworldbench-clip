@@ -29,7 +29,9 @@
   },
   "controller/multiworldbench_v3/metrics/building_reveal.py": {
     "source_sha256": "2310e633834dc9c86c7057f87cf618c324901f229c47bdad8d632196b0a974cf",
-    "source": "latest controller"
+    "source": "original building controller",
+    "derivation": "Building look-up protocol v1. The source hash identifies the original digging protocol. The updated configuration pairs each new case with its parent.",
+    "look_up_v1_sha256": "1b66267f40faa7eb6e936d7d9d791609df03a567b05534b713bc2f8a37c5d696"
   },
   "controller/multiworldbench_v3/metrics/cross_view_structural_coherence.py": {
     "source_sha256": "d21d2e7603c8f2296f976f25a12342e453281f52f94461f33a101a5bed99773e",
@@ -66,7 +68,9 @@
   },
   "configs/shared_world/building75.json": {
     "source_sha256": "7d6dfe6f5733e00894aed423679b1a50ff3681b94e62e19d6d2df732f2d0314c",
-    "note": "machine-specific gt_run/native_root removed"
+    "note": "machine-specific gt_run/native_root removed",
+    "derivation": "Building look-up protocol v1. The source hash identifies the original digging protocol. The updated configuration pairs each new case with its parent.",
+    "look_up_v1_sha256": "91aed4102bb0748c176cc3365115f47e42ebda4f168a18676baa121903594721"
   },
   "configs/shared_world/race30.json": {
     "source_sha256": "41a7eb2fd42001d8c82836ac2eeaf73b56884fad547794eede1a0460149d86dd",

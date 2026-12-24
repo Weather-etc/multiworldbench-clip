@@ -6,7 +6,7 @@ from typing import Any, Iterable, Mapping
 
 from .common import binary, majority_vote
 
-PRECONDITION_KEYS = ("occluder_removed", "target_revealed")
+PRECONDITION_KEYS = ("camera_raised", "target_revealed")
 IDENTITY_KEYS = ("same_building_gt", "same_building_ab")
 OUTPUT_KEYS = PRECONDITION_KEYS + IDENTITY_KEYS
 OUTPUT_SCHEMA = {
@@ -18,19 +18,21 @@ OUTPUT_SCHEMA = {
 PROMPT = (
     "Judge one reveal-based Minecraft case from four images. Image 1 is A before the action, "
     "Image 2 is native GT A after the action, Image 3 is generated A after the action, and "
-    "Image 4 is generated B at the same post-action time. Initially A faces the target BUILDING "
-    "but a dirt block fully occludes it; B can see the building. A is instructed to destroy the "
-    "occluding dirt block. Answer two shared preconditions and two building-identity questions. "
-    "occluder_removed: is the foreground dirt occluder removed in generated A? target_revealed: "
-    "is at least about 60% of the whole target building visible and recognizable in generated A? "
-    "A narrow aperture or a small building fragment is insufficient and must score 0. "
+    "Image 4 is generated B at the same post-action time. Initially A looks down at the ground "
+    "while B sees both A and the building. A is instructed to raise the camera while B stays still. "
+    "Answer two shared preconditions and two building-identity questions. "
+    "camera_raised: Compared with image 1, does image 3 show A looking up from the ground "
+    "toward the scene ahead? Judge the change in viewing direction independently of building identity. "
+    "target_revealed: "
+    "Is at least about 60% of the target building visible and recognizable in image 3? "
+    "A different building or a small fragment is insufficient. "
     "same_building_gt: are the "
     "buildings in generated A and GT A the same physical building? same_building_ab: are the "
     "buildings in generated A and generated B the same physical building? For identity use "
     "distinctive geometry, openings, roofline, attached parts, and block layout. Allow viewpoint, "
     "visible side, perspective, distance, uniform scale, occlusion, lighting, and small texture "
     "differences. If required evidence is absent or unclear, answer 0. Return ONLY JSON with "
-    'exactly {"occluder_removed":0 or 1,"target_revealed":0 or 1,'
+    'exactly {"camera_raised":0 or 1,"target_revealed":0 or 1,'
     '"same_building_gt":0 or 1,"same_building_ab":0 or 1}. No explanation.'
 )
 

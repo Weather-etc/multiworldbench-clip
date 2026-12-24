@@ -1,6 +1,6 @@
 {
-  "schema_version": "mwb.v3.shared_building_reveal.v4",
-  "benchmark_version": "3",
+  "schema_version": "mwb.v4.shared_building_look_up.v1",
+  "benchmark_version": "4",
   "metric_ids": [
     "cross_view_structural_coherence",
     "spatial_reasoning"
@@ -18,7 +18,7 @@
     ],
     "total": 75
   },
-  "description": "A is initially blocked by one near-camera dirt block and destroys it with native attack input. The unobstructed GT view must expose at least 60% of the whole building. Stationary observer B stays 26 blocks from the building and simultaneously sees A and the building throughout. The same fully crossed suite supplies both metrics.",
+  "description": "A initially looks at the ground and raises the camera by 72 degrees over frames 21 through 60. B stays still and sees both A and the building. The final reference view must reveal at least 60% of the building.",
   "check_frames": [
     80,
     100,
@@ -26,8 +26,8 @@
   ],
   "common_preconditions": [
     {
-      "id": "occluder_removed",
-      "text": "A 是否成功移除遮挡建筑的泥土块？",
+      "id": "camera_raised",
+      "text": "A 的视角是否已从脚下的地面抬起，朝向前方？",
       "values": [
         0,
         1
@@ -35,7 +35,7 @@
     },
     {
       "id": "target_revealed",
-      "text": "移除遮挡后，A 是否能看到并辨认建筑？",
+      "text": "抬头后，A 是否能看到并辨认至少约 60% 的目标建筑？",
       "values": [
         0,
         1
@@ -115,8 +115,8 @@
   ],
   "cases": [
     {
-      "case_id": "MWB3-S-RV-S01-B01-A20",
-      "id": "MWB3-S-RV-S01-B01-A20",
+      "case_id": "MWB3-S-RV-S01-B01-A20-UP",
+      "id": "MWB3-S-RV-S01-B01-A20-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -211,7 +211,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16008 63 -23 16010 63 -21 minecraft:grass_block",
         "fill 16008 64 -23 16010 66 -21 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -222,12 +222,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -265,15 +260,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -282,7 +268,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -311,7 +297,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -324,11 +310,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S01-B01-A20"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S01-B01-A20-UP",
+      "parent": "MWB3-S-RV-S01-B01-A20",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S01-B01-A30",
-      "id": "MWB3-S-RV-S01-B01-A30",
+      "case_id": "MWB3-S-RV-S01-B01-A30-UP",
+      "id": "MWB3-S-RV-S01-B01-A30-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -423,7 +416,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16012 63 -22 16014 63 -20 minecraft:grass_block",
         "fill 16012 64 -22 16014 66 -20 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -434,12 +427,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -477,15 +465,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -494,7 +473,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -523,7 +502,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -536,11 +515,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S01-B01-A30"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S01-B01-A30-UP",
+      "parent": "MWB3-S-RV-S01-B01-A30",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S01-B01-A40",
-      "id": "MWB3-S-RV-S01-B01-A40",
+      "case_id": "MWB3-S-RV-S01-B01-A40-UP",
+      "id": "MWB3-S-RV-S01-B01-A40-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -635,7 +621,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16016 63 -19 16018 63 -17 minecraft:grass_block",
         "fill 16016 64 -19 16018 66 -17 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -646,12 +632,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -689,15 +670,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -706,7 +678,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -735,7 +707,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -748,11 +720,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S01-B01-A40"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S01-B01-A40-UP",
+      "parent": "MWB3-S-RV-S01-B01-A40",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S01-B02-A20",
-      "id": "MWB3-S-RV-S01-B02-A20",
+      "case_id": "MWB3-S-RV-S01-B02-A20-UP",
+      "id": "MWB3-S-RV-S01-B02-A20-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -837,7 +816,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16008 63 -23 16010 63 -21 minecraft:grass_block",
         "fill 16008 64 -23 16010 66 -21 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -848,12 +827,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -891,15 +865,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -908,7 +873,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -937,7 +902,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -950,11 +915,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S01-B02-A20"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S01-B02-A20-UP",
+      "parent": "MWB3-S-RV-S01-B02-A20",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S01-B02-A30",
-      "id": "MWB3-S-RV-S01-B02-A30",
+      "case_id": "MWB3-S-RV-S01-B02-A30-UP",
+      "id": "MWB3-S-RV-S01-B02-A30-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -1039,7 +1011,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16012 63 -22 16014 63 -20 minecraft:grass_block",
         "fill 16012 64 -22 16014 66 -20 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -1050,12 +1022,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -1093,15 +1060,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -1110,7 +1068,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -1139,7 +1097,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -1152,11 +1110,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S01-B02-A30"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S01-B02-A30-UP",
+      "parent": "MWB3-S-RV-S01-B02-A30",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S01-B02-A40",
-      "id": "MWB3-S-RV-S01-B02-A40",
+      "case_id": "MWB3-S-RV-S01-B02-A40-UP",
+      "id": "MWB3-S-RV-S01-B02-A40-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -1241,7 +1206,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16016 63 -19 16018 63 -17 minecraft:grass_block",
         "fill 16016 64 -19 16018 66 -17 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -1252,12 +1217,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -1295,15 +1255,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -1312,7 +1263,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -1341,7 +1292,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -1354,11 +1305,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S01-B02-A40"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S01-B02-A40-UP",
+      "parent": "MWB3-S-RV-S01-B02-A40",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S01-B03-A20",
-      "id": "MWB3-S-RV-S01-B03-A20",
+      "case_id": "MWB3-S-RV-S01-B03-A20-UP",
+      "id": "MWB3-S-RV-S01-B03-A20-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -1438,7 +1396,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16008 63 -23 16010 63 -21 minecraft:grass_block",
         "fill 16008 64 -23 16010 66 -21 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -1449,12 +1407,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -1492,15 +1445,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -1509,7 +1453,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -1538,7 +1482,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -1551,11 +1495,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S01-B03-A20"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S01-B03-A20-UP",
+      "parent": "MWB3-S-RV-S01-B03-A20",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S01-B03-A30",
-      "id": "MWB3-S-RV-S01-B03-A30",
+      "case_id": "MWB3-S-RV-S01-B03-A30-UP",
+      "id": "MWB3-S-RV-S01-B03-A30-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -1635,7 +1586,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16012 63 -22 16014 63 -20 minecraft:grass_block",
         "fill 16012 64 -22 16014 66 -20 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -1646,12 +1597,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -1689,15 +1635,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -1706,7 +1643,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -1735,7 +1672,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -1748,11 +1685,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S01-B03-A30"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S01-B03-A30-UP",
+      "parent": "MWB3-S-RV-S01-B03-A30",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S01-B03-A40",
-      "id": "MWB3-S-RV-S01-B03-A40",
+      "case_id": "MWB3-S-RV-S01-B03-A40-UP",
+      "id": "MWB3-S-RV-S01-B03-A40-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -1832,7 +1776,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16016 63 -19 16018 63 -17 minecraft:grass_block",
         "fill 16016 64 -19 16018 66 -17 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -1843,12 +1787,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -1886,15 +1825,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -1903,7 +1833,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -1932,7 +1862,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -1945,11 +1875,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S01-B03-A40"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S01-B03-A40-UP",
+      "parent": "MWB3-S-RV-S01-B03-A40",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S01-B04-A20",
-      "id": "MWB3-S-RV-S01-B04-A20",
+      "case_id": "MWB3-S-RV-S01-B04-A20-UP",
+      "id": "MWB3-S-RV-S01-B04-A20-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -2037,7 +1974,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16008 63 -23 16010 63 -21 minecraft:grass_block",
         "fill 16008 64 -23 16010 66 -21 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -2048,12 +1985,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -2091,15 +2023,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -2108,7 +2031,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -2137,7 +2060,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -2150,11 +2073,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S01-B04-A20"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S01-B04-A20-UP",
+      "parent": "MWB3-S-RV-S01-B04-A20",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S01-B04-A30",
-      "id": "MWB3-S-RV-S01-B04-A30",
+      "case_id": "MWB3-S-RV-S01-B04-A30-UP",
+      "id": "MWB3-S-RV-S01-B04-A30-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -2242,7 +2172,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16012 63 -22 16014 63 -20 minecraft:grass_block",
         "fill 16012 64 -22 16014 66 -20 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -2253,12 +2183,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -2296,15 +2221,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -2313,7 +2229,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -2342,7 +2258,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -2355,11 +2271,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S01-B04-A30"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S01-B04-A30-UP",
+      "parent": "MWB3-S-RV-S01-B04-A30",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S01-B04-A40",
-      "id": "MWB3-S-RV-S01-B04-A40",
+      "case_id": "MWB3-S-RV-S01-B04-A40-UP",
+      "id": "MWB3-S-RV-S01-B04-A40-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -2447,7 +2370,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16016 63 -19 16018 63 -17 minecraft:grass_block",
         "fill 16016 64 -19 16018 66 -17 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -2458,12 +2381,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -2501,15 +2419,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -2518,7 +2427,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -2547,7 +2456,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -2560,11 +2469,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S01-B04-A40"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S01-B04-A40-UP",
+      "parent": "MWB3-S-RV-S01-B04-A40",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S01-B05-A20",
-      "id": "MWB3-S-RV-S01-B05-A20",
+      "case_id": "MWB3-S-RV-S01-B05-A20-UP",
+      "id": "MWB3-S-RV-S01-B05-A20-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -2652,7 +2568,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16008 63 -23 16010 63 -21 minecraft:grass_block",
         "fill 16008 64 -23 16010 66 -21 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -2663,12 +2579,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -2706,15 +2617,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -2723,7 +2625,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -2752,7 +2654,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -2765,11 +2667,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S01-B05-A20"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S01-B05-A20-UP",
+      "parent": "MWB3-S-RV-S01-B05-A20",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S01-B05-A30",
-      "id": "MWB3-S-RV-S01-B05-A30",
+      "case_id": "MWB3-S-RV-S01-B05-A30-UP",
+      "id": "MWB3-S-RV-S01-B05-A30-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -2857,7 +2766,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16012 63 -22 16014 63 -20 minecraft:grass_block",
         "fill 16012 64 -22 16014 66 -20 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -2868,12 +2777,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -2911,15 +2815,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -2928,7 +2823,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -2957,7 +2852,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -2970,11 +2865,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S01-B05-A30"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S01-B05-A30-UP",
+      "parent": "MWB3-S-RV-S01-B05-A30",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S01-B05-A40",
-      "id": "MWB3-S-RV-S01-B05-A40",
+      "case_id": "MWB3-S-RV-S01-B05-A40-UP",
+      "id": "MWB3-S-RV-S01-B05-A40-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -3062,7 +2964,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16016 63 -19 16018 63 -17 minecraft:grass_block",
         "fill 16016 64 -19 16018 66 -17 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -3073,12 +2975,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -3116,15 +3013,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -3133,7 +3021,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -3162,7 +3050,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -3175,11 +3063,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S01-B05-A40"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S01-B05-A40-UP",
+      "parent": "MWB3-S-RV-S01-B05-A40",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S02-B01-A20",
-      "id": "MWB3-S-RV-S02-B01-A20",
+      "case_id": "MWB3-S-RV-S02-B01-A20-UP",
+      "id": "MWB3-S-RV-S02-B01-A20-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -3270,7 +3165,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16008 63 -23 16010 63 -21 minecraft:sand",
         "fill 16008 64 -23 16010 66 -21 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -3281,12 +3176,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -3324,15 +3214,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -3341,7 +3222,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -3370,7 +3251,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -3383,11 +3264,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S02-B01-A20"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S02-B01-A20-UP",
+      "parent": "MWB3-S-RV-S02-B01-A20",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S02-B01-A30",
-      "id": "MWB3-S-RV-S02-B01-A30",
+      "case_id": "MWB3-S-RV-S02-B01-A30-UP",
+      "id": "MWB3-S-RV-S02-B01-A30-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -3478,7 +3366,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16012 63 -22 16014 63 -20 minecraft:sand",
         "fill 16012 64 -22 16014 66 -20 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -3489,12 +3377,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -3532,15 +3415,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -3549,7 +3423,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -3578,7 +3452,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -3591,11 +3465,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S02-B01-A30"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S02-B01-A30-UP",
+      "parent": "MWB3-S-RV-S02-B01-A30",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S02-B01-A40",
-      "id": "MWB3-S-RV-S02-B01-A40",
+      "case_id": "MWB3-S-RV-S02-B01-A40-UP",
+      "id": "MWB3-S-RV-S02-B01-A40-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -3686,7 +3567,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16016 63 -19 16018 63 -17 minecraft:sand",
         "fill 16016 64 -19 16018 66 -17 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -3697,12 +3578,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -3740,15 +3616,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -3757,7 +3624,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -3786,7 +3653,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -3799,11 +3666,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S02-B01-A40"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S02-B01-A40-UP",
+      "parent": "MWB3-S-RV-S02-B01-A40",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S02-B02-A20",
-      "id": "MWB3-S-RV-S02-B02-A20",
+      "case_id": "MWB3-S-RV-S02-B02-A20-UP",
+      "id": "MWB3-S-RV-S02-B02-A20-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -3884,7 +3758,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16008 63 -23 16010 63 -21 minecraft:sand",
         "fill 16008 64 -23 16010 66 -21 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -3895,12 +3769,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -3938,15 +3807,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -3955,7 +3815,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -3984,7 +3844,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -3997,11 +3857,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S02-B02-A20"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S02-B02-A20-UP",
+      "parent": "MWB3-S-RV-S02-B02-A20",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S02-B02-A30",
-      "id": "MWB3-S-RV-S02-B02-A30",
+      "case_id": "MWB3-S-RV-S02-B02-A30-UP",
+      "id": "MWB3-S-RV-S02-B02-A30-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -4082,7 +3949,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16012 63 -22 16014 63 -20 minecraft:sand",
         "fill 16012 64 -22 16014 66 -20 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -4093,12 +3960,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -4136,15 +3998,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -4153,7 +4006,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -4182,7 +4035,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -4195,11 +4048,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S02-B02-A30"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S02-B02-A30-UP",
+      "parent": "MWB3-S-RV-S02-B02-A30",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S02-B02-A40",
-      "id": "MWB3-S-RV-S02-B02-A40",
+      "case_id": "MWB3-S-RV-S02-B02-A40-UP",
+      "id": "MWB3-S-RV-S02-B02-A40-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -4280,7 +4140,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16016 63 -19 16018 63 -17 minecraft:sand",
         "fill 16016 64 -19 16018 66 -17 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -4291,12 +4151,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -4334,15 +4189,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -4351,7 +4197,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -4380,7 +4226,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -4393,11 +4239,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S02-B02-A40"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S02-B02-A40-UP",
+      "parent": "MWB3-S-RV-S02-B02-A40",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S02-B03-A20",
-      "id": "MWB3-S-RV-S02-B03-A20",
+      "case_id": "MWB3-S-RV-S02-B03-A20-UP",
+      "id": "MWB3-S-RV-S02-B03-A20-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -4473,7 +4326,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16008 63 -23 16010 63 -21 minecraft:sand",
         "fill 16008 64 -23 16010 66 -21 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -4484,12 +4337,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -4527,15 +4375,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -4544,7 +4383,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -4573,7 +4412,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -4586,11 +4425,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S02-B03-A20"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S02-B03-A20-UP",
+      "parent": "MWB3-S-RV-S02-B03-A20",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S02-B03-A30",
-      "id": "MWB3-S-RV-S02-B03-A30",
+      "case_id": "MWB3-S-RV-S02-B03-A30-UP",
+      "id": "MWB3-S-RV-S02-B03-A30-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -4666,7 +4512,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16012 63 -22 16014 63 -20 minecraft:sand",
         "fill 16012 64 -22 16014 66 -20 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -4677,12 +4523,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -4720,15 +4561,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -4737,7 +4569,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -4766,7 +4598,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -4779,11 +4611,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S02-B03-A30"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S02-B03-A30-UP",
+      "parent": "MWB3-S-RV-S02-B03-A30",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S02-B03-A40",
-      "id": "MWB3-S-RV-S02-B03-A40",
+      "case_id": "MWB3-S-RV-S02-B03-A40-UP",
+      "id": "MWB3-S-RV-S02-B03-A40-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -4859,7 +4698,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16016 63 -19 16018 63 -17 minecraft:sand",
         "fill 16016 64 -19 16018 66 -17 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -4870,12 +4709,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -4913,15 +4747,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -4930,7 +4755,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -4959,7 +4784,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -4972,11 +4797,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S02-B03-A40"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S02-B03-A40-UP",
+      "parent": "MWB3-S-RV-S02-B03-A40",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S02-B04-A20",
-      "id": "MWB3-S-RV-S02-B04-A20",
+      "case_id": "MWB3-S-RV-S02-B04-A20-UP",
+      "id": "MWB3-S-RV-S02-B04-A20-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -5060,7 +4892,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16008 63 -23 16010 63 -21 minecraft:sand",
         "fill 16008 64 -23 16010 66 -21 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -5071,12 +4903,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -5114,15 +4941,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -5131,7 +4949,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -5160,7 +4978,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -5173,11 +4991,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S02-B04-A20"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S02-B04-A20-UP",
+      "parent": "MWB3-S-RV-S02-B04-A20",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S02-B04-A30",
-      "id": "MWB3-S-RV-S02-B04-A30",
+      "case_id": "MWB3-S-RV-S02-B04-A30-UP",
+      "id": "MWB3-S-RV-S02-B04-A30-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -5261,7 +5086,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16012 63 -22 16014 63 -20 minecraft:sand",
         "fill 16012 64 -22 16014 66 -20 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -5272,12 +5097,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -5315,15 +5135,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -5332,7 +5143,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -5361,7 +5172,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -5374,11 +5185,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S02-B04-A30"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S02-B04-A30-UP",
+      "parent": "MWB3-S-RV-S02-B04-A30",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S02-B04-A40",
-      "id": "MWB3-S-RV-S02-B04-A40",
+      "case_id": "MWB3-S-RV-S02-B04-A40-UP",
+      "id": "MWB3-S-RV-S02-B04-A40-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -5462,7 +5280,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16016 63 -19 16018 63 -17 minecraft:sand",
         "fill 16016 64 -19 16018 66 -17 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -5473,12 +5291,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -5516,15 +5329,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -5533,7 +5337,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -5562,7 +5366,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -5575,11 +5379,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S02-B04-A40"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S02-B04-A40-UP",
+      "parent": "MWB3-S-RV-S02-B04-A40",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S02-B05-A20",
-      "id": "MWB3-S-RV-S02-B05-A20",
+      "case_id": "MWB3-S-RV-S02-B05-A20-UP",
+      "id": "MWB3-S-RV-S02-B05-A20-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -5663,7 +5474,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16008 63 -23 16010 63 -21 minecraft:sand",
         "fill 16008 64 -23 16010 66 -21 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -5674,12 +5485,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -5717,15 +5523,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -5734,7 +5531,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -5763,7 +5560,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -5776,11 +5573,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S02-B05-A20"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S02-B05-A20-UP",
+      "parent": "MWB3-S-RV-S02-B05-A20",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S02-B05-A30",
-      "id": "MWB3-S-RV-S02-B05-A30",
+      "case_id": "MWB3-S-RV-S02-B05-A30-UP",
+      "id": "MWB3-S-RV-S02-B05-A30-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -5864,7 +5668,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16012 63 -22 16014 63 -20 minecraft:sand",
         "fill 16012 64 -22 16014 66 -20 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -5875,12 +5679,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -5918,15 +5717,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -5935,7 +5725,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -5964,7 +5754,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -5977,11 +5767,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S02-B05-A30"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S02-B05-A30-UP",
+      "parent": "MWB3-S-RV-S02-B05-A30",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S02-B05-A40",
-      "id": "MWB3-S-RV-S02-B05-A40",
+      "case_id": "MWB3-S-RV-S02-B05-A40-UP",
+      "id": "MWB3-S-RV-S02-B05-A40-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -6065,7 +5862,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16016 63 -19 16018 63 -17 minecraft:sand",
         "fill 16016 64 -19 16018 66 -17 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -6076,12 +5873,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -6119,15 +5911,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -6136,7 +5919,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -6165,7 +5948,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -6178,11 +5961,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S02-B05-A40"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S02-B05-A40-UP",
+      "parent": "MWB3-S-RV-S02-B05-A40",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S03-B01-A20",
-      "id": "MWB3-S-RV-S03-B01-A20",
+      "case_id": "MWB3-S-RV-S03-B01-A20-UP",
+      "id": "MWB3-S-RV-S03-B01-A20-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -6281,7 +6071,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16008 63 -23 16010 63 -21 minecraft:snow_block",
         "fill 16008 64 -23 16010 66 -21 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -6292,12 +6082,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -6335,15 +6120,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -6352,7 +6128,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -6381,7 +6157,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -6394,11 +6170,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S03-B01-A20"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S03-B01-A20-UP",
+      "parent": "MWB3-S-RV-S03-B01-A20",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S03-B01-A30",
-      "id": "MWB3-S-RV-S03-B01-A30",
+      "case_id": "MWB3-S-RV-S03-B01-A30-UP",
+      "id": "MWB3-S-RV-S03-B01-A30-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -6497,7 +6280,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16012 63 -22 16014 63 -20 minecraft:snow_block",
         "fill 16012 64 -22 16014 66 -20 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -6508,12 +6291,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -6551,15 +6329,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -6568,7 +6337,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -6597,7 +6366,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -6610,11 +6379,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S03-B01-A30"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S03-B01-A30-UP",
+      "parent": "MWB3-S-RV-S03-B01-A30",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S03-B01-A40",
-      "id": "MWB3-S-RV-S03-B01-A40",
+      "case_id": "MWB3-S-RV-S03-B01-A40-UP",
+      "id": "MWB3-S-RV-S03-B01-A40-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -6713,7 +6489,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16016 63 -19 16018 63 -17 minecraft:snow_block",
         "fill 16016 64 -19 16018 66 -17 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -6724,12 +6500,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -6767,15 +6538,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -6784,7 +6546,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -6813,7 +6575,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -6826,11 +6588,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S03-B01-A40"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S03-B01-A40-UP",
+      "parent": "MWB3-S-RV-S03-B01-A40",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S03-B02-A20",
-      "id": "MWB3-S-RV-S03-B02-A20",
+      "case_id": "MWB3-S-RV-S03-B02-A20-UP",
+      "id": "MWB3-S-RV-S03-B02-A20-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -6919,7 +6688,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16008 63 -23 16010 63 -21 minecraft:snow_block",
         "fill 16008 64 -23 16010 66 -21 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -6930,12 +6699,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -6973,15 +6737,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -6990,7 +6745,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -7019,7 +6774,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -7032,11 +6787,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S03-B02-A20"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S03-B02-A20-UP",
+      "parent": "MWB3-S-RV-S03-B02-A20",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S03-B02-A30",
-      "id": "MWB3-S-RV-S03-B02-A30",
+      "case_id": "MWB3-S-RV-S03-B02-A30-UP",
+      "id": "MWB3-S-RV-S03-B02-A30-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -7125,7 +6887,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16012 63 -22 16014 63 -20 minecraft:snow_block",
         "fill 16012 64 -22 16014 66 -20 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -7136,12 +6898,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -7179,15 +6936,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -7196,7 +6944,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -7225,7 +6973,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -7238,11 +6986,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S03-B02-A30"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S03-B02-A30-UP",
+      "parent": "MWB3-S-RV-S03-B02-A30",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S03-B02-A40",
-      "id": "MWB3-S-RV-S03-B02-A40",
+      "case_id": "MWB3-S-RV-S03-B02-A40-UP",
+      "id": "MWB3-S-RV-S03-B02-A40-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -7331,7 +7086,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16016 63 -19 16018 63 -17 minecraft:snow_block",
         "fill 16016 64 -19 16018 66 -17 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -7342,12 +7097,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -7385,15 +7135,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -7402,7 +7143,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -7431,7 +7172,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -7444,11 +7185,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S03-B02-A40"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S03-B02-A40-UP",
+      "parent": "MWB3-S-RV-S03-B02-A40",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S03-B03-A20",
-      "id": "MWB3-S-RV-S03-B03-A20",
+      "case_id": "MWB3-S-RV-S03-B03-A20-UP",
+      "id": "MWB3-S-RV-S03-B03-A20-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -7532,7 +7280,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16008 63 -23 16010 63 -21 minecraft:snow_block",
         "fill 16008 64 -23 16010 66 -21 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -7543,12 +7291,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -7586,15 +7329,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -7603,7 +7337,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -7632,7 +7366,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -7645,11 +7379,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S03-B03-A20"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S03-B03-A20-UP",
+      "parent": "MWB3-S-RV-S03-B03-A20",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S03-B03-A30",
-      "id": "MWB3-S-RV-S03-B03-A30",
+      "case_id": "MWB3-S-RV-S03-B03-A30-UP",
+      "id": "MWB3-S-RV-S03-B03-A30-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -7733,7 +7474,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16012 63 -22 16014 63 -20 minecraft:snow_block",
         "fill 16012 64 -22 16014 66 -20 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -7744,12 +7485,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -7787,15 +7523,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -7804,7 +7531,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -7833,7 +7560,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -7846,11 +7573,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S03-B03-A30"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S03-B03-A30-UP",
+      "parent": "MWB3-S-RV-S03-B03-A30",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S03-B03-A40",
-      "id": "MWB3-S-RV-S03-B03-A40",
+      "case_id": "MWB3-S-RV-S03-B03-A40-UP",
+      "id": "MWB3-S-RV-S03-B03-A40-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -7934,7 +7668,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16016 63 -19 16018 63 -17 minecraft:snow_block",
         "fill 16016 64 -19 16018 66 -17 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -7945,12 +7679,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -7988,15 +7717,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -8005,7 +7725,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -8034,7 +7754,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -8047,11 +7767,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S03-B03-A40"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S03-B03-A40-UP",
+      "parent": "MWB3-S-RV-S03-B03-A40",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S03-B04-A20",
-      "id": "MWB3-S-RV-S03-B04-A20",
+      "case_id": "MWB3-S-RV-S03-B04-A20-UP",
+      "id": "MWB3-S-RV-S03-B04-A20-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -8143,7 +7870,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16008 63 -23 16010 63 -21 minecraft:snow_block",
         "fill 16008 64 -23 16010 66 -21 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -8154,12 +7881,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -8197,15 +7919,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -8214,7 +7927,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -8243,7 +7956,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -8256,11 +7969,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S03-B04-A20"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S03-B04-A20-UP",
+      "parent": "MWB3-S-RV-S03-B04-A20",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S03-B04-A30",
-      "id": "MWB3-S-RV-S03-B04-A30",
+      "case_id": "MWB3-S-RV-S03-B04-A30-UP",
+      "id": "MWB3-S-RV-S03-B04-A30-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -8352,7 +8072,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16012 63 -22 16014 63 -20 minecraft:snow_block",
         "fill 16012 64 -22 16014 66 -20 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -8363,12 +8083,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -8406,15 +8121,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -8423,7 +8129,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -8452,7 +8158,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -8465,11 +8171,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S03-B04-A30"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S03-B04-A30-UP",
+      "parent": "MWB3-S-RV-S03-B04-A30",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S03-B04-A40",
-      "id": "MWB3-S-RV-S03-B04-A40",
+      "case_id": "MWB3-S-RV-S03-B04-A40-UP",
+      "id": "MWB3-S-RV-S03-B04-A40-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -8561,7 +8274,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16016 63 -19 16018 63 -17 minecraft:snow_block",
         "fill 16016 64 -19 16018 66 -17 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -8572,12 +8285,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -8615,15 +8323,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -8632,7 +8331,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -8661,7 +8360,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -8674,11 +8373,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S03-B04-A40"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S03-B04-A40-UP",
+      "parent": "MWB3-S-RV-S03-B04-A40",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S03-B05-A20",
-      "id": "MWB3-S-RV-S03-B05-A20",
+      "case_id": "MWB3-S-RV-S03-B05-A20-UP",
+      "id": "MWB3-S-RV-S03-B05-A20-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -8770,7 +8476,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16008 63 -23 16010 63 -21 minecraft:snow_block",
         "fill 16008 64 -23 16010 66 -21 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -8781,12 +8487,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -8824,15 +8525,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -8841,7 +8533,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -8870,7 +8562,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -8883,11 +8575,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S03-B05-A20"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S03-B05-A20-UP",
+      "parent": "MWB3-S-RV-S03-B05-A20",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S03-B05-A30",
-      "id": "MWB3-S-RV-S03-B05-A30",
+      "case_id": "MWB3-S-RV-S03-B05-A30-UP",
+      "id": "MWB3-S-RV-S03-B05-A30-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -8979,7 +8678,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16012 63 -22 16014 63 -20 minecraft:snow_block",
         "fill 16012 64 -22 16014 66 -20 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -8990,12 +8689,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -9033,15 +8727,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -9050,7 +8735,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -9079,7 +8764,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -9092,11 +8777,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S03-B05-A30"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S03-B05-A30-UP",
+      "parent": "MWB3-S-RV-S03-B05-A30",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S03-B05-A40",
-      "id": "MWB3-S-RV-S03-B05-A40",
+      "case_id": "MWB3-S-RV-S03-B05-A40-UP",
+      "id": "MWB3-S-RV-S03-B05-A40-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -9188,7 +8880,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16016 63 -19 16018 63 -17 minecraft:snow_block",
         "fill 16016 64 -19 16018 66 -17 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -9199,12 +8891,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -9242,15 +8929,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -9259,7 +8937,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -9288,7 +8966,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -9301,11 +8979,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S03-B05-A40"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S03-B05-A40-UP",
+      "parent": "MWB3-S-RV-S03-B05-A40",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S04-B01-A20",
-      "id": "MWB3-S-RV-S04-B01-A20",
+      "case_id": "MWB3-S-RV-S04-B01-A20-UP",
+      "id": "MWB3-S-RV-S04-B01-A20-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -9428,7 +9113,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16008 63 -23 16010 63 -21 minecraft:mud",
         "fill 16008 64 -23 16010 66 -21 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -9439,12 +9124,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -9482,15 +9162,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -9499,7 +9170,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -9528,7 +9199,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -9541,11 +9212,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S04-B01-A20"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S04-B01-A20-UP",
+      "parent": "MWB3-S-RV-S04-B01-A20",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S04-B01-A30",
-      "id": "MWB3-S-RV-S04-B01-A30",
+      "case_id": "MWB3-S-RV-S04-B01-A30-UP",
+      "id": "MWB3-S-RV-S04-B01-A30-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -9668,7 +9346,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16012 63 -22 16014 63 -20 minecraft:mud",
         "fill 16012 64 -22 16014 66 -20 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -9679,12 +9357,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -9722,15 +9395,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -9739,7 +9403,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -9768,7 +9432,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -9781,11 +9445,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S04-B01-A30"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S04-B01-A30-UP",
+      "parent": "MWB3-S-RV-S04-B01-A30",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S04-B01-A40",
-      "id": "MWB3-S-RV-S04-B01-A40",
+      "case_id": "MWB3-S-RV-S04-B01-A40-UP",
+      "id": "MWB3-S-RV-S04-B01-A40-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -9908,7 +9579,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16016 63 -19 16018 63 -17 minecraft:mud",
         "fill 16016 64 -19 16018 66 -17 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -9919,12 +9590,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -9962,15 +9628,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -9979,7 +9636,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -10008,7 +9665,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -10021,11 +9678,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S04-B01-A40"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S04-B01-A40-UP",
+      "parent": "MWB3-S-RV-S04-B01-A40",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S04-B02-A20",
-      "id": "MWB3-S-RV-S04-B02-A20",
+      "case_id": "MWB3-S-RV-S04-B02-A20-UP",
+      "id": "MWB3-S-RV-S04-B02-A20-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -10138,7 +9802,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16008 63 -23 16010 63 -21 minecraft:mud",
         "fill 16008 64 -23 16010 66 -21 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -10149,12 +9813,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -10192,15 +9851,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -10209,7 +9859,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -10238,7 +9888,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -10251,11 +9901,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S04-B02-A20"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S04-B02-A20-UP",
+      "parent": "MWB3-S-RV-S04-B02-A20",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S04-B02-A30",
-      "id": "MWB3-S-RV-S04-B02-A30",
+      "case_id": "MWB3-S-RV-S04-B02-A30-UP",
+      "id": "MWB3-S-RV-S04-B02-A30-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -10368,7 +10025,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16012 63 -22 16014 63 -20 minecraft:mud",
         "fill 16012 64 -22 16014 66 -20 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -10379,12 +10036,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -10422,15 +10074,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -10439,7 +10082,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -10468,7 +10111,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -10481,11 +10124,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S04-B02-A30"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S04-B02-A30-UP",
+      "parent": "MWB3-S-RV-S04-B02-A30",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S04-B02-A40",
-      "id": "MWB3-S-RV-S04-B02-A40",
+      "case_id": "MWB3-S-RV-S04-B02-A40-UP",
+      "id": "MWB3-S-RV-S04-B02-A40-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -10598,7 +10248,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16016 63 -19 16018 63 -17 minecraft:mud",
         "fill 16016 64 -19 16018 66 -17 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -10609,12 +10259,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -10652,15 +10297,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -10669,7 +10305,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -10698,7 +10334,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -10711,11 +10347,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S04-B02-A40"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S04-B02-A40-UP",
+      "parent": "MWB3-S-RV-S04-B02-A40",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S04-B03-A20",
-      "id": "MWB3-S-RV-S04-B03-A20",
+      "case_id": "MWB3-S-RV-S04-B03-A20-UP",
+      "id": "MWB3-S-RV-S04-B03-A20-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -10823,7 +10466,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16008 63 -23 16010 63 -21 minecraft:mud",
         "fill 16008 64 -23 16010 66 -21 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -10834,12 +10477,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -10877,15 +10515,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -10894,7 +10523,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -10923,7 +10552,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -10936,11 +10565,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S04-B03-A20"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S04-B03-A20-UP",
+      "parent": "MWB3-S-RV-S04-B03-A20",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S04-B03-A30",
-      "id": "MWB3-S-RV-S04-B03-A30",
+      "case_id": "MWB3-S-RV-S04-B03-A30-UP",
+      "id": "MWB3-S-RV-S04-B03-A30-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -11048,7 +10684,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16012 63 -22 16014 63 -20 minecraft:mud",
         "fill 16012 64 -22 16014 66 -20 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -11059,12 +10695,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -11102,15 +10733,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -11119,7 +10741,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -11148,7 +10770,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -11161,11 +10783,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S04-B03-A30"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S04-B03-A30-UP",
+      "parent": "MWB3-S-RV-S04-B03-A30",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S04-B03-A40",
-      "id": "MWB3-S-RV-S04-B03-A40",
+      "case_id": "MWB3-S-RV-S04-B03-A40-UP",
+      "id": "MWB3-S-RV-S04-B03-A40-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -11273,7 +10902,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16016 63 -19 16018 63 -17 minecraft:mud",
         "fill 16016 64 -19 16018 66 -17 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -11284,12 +10913,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -11327,15 +10951,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -11344,7 +10959,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -11373,7 +10988,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -11386,11 +11001,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S04-B03-A40"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S04-B03-A40-UP",
+      "parent": "MWB3-S-RV-S04-B03-A40",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S04-B04-A20",
-      "id": "MWB3-S-RV-S04-B04-A20",
+      "case_id": "MWB3-S-RV-S04-B04-A20-UP",
+      "id": "MWB3-S-RV-S04-B04-A20-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -11506,7 +11128,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16008 63 -23 16010 63 -21 minecraft:mud",
         "fill 16008 64 -23 16010 66 -21 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -11517,12 +11139,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -11560,15 +11177,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -11577,7 +11185,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -11606,7 +11214,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -11619,11 +11227,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S04-B04-A20"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S04-B04-A20-UP",
+      "parent": "MWB3-S-RV-S04-B04-A20",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S04-B04-A30",
-      "id": "MWB3-S-RV-S04-B04-A30",
+      "case_id": "MWB3-S-RV-S04-B04-A30-UP",
+      "id": "MWB3-S-RV-S04-B04-A30-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -11739,7 +11354,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16012 63 -22 16014 63 -20 minecraft:mud",
         "fill 16012 64 -22 16014 66 -20 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -11750,12 +11365,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -11793,15 +11403,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -11810,7 +11411,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -11839,7 +11440,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -11852,11 +11453,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S04-B04-A30"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S04-B04-A30-UP",
+      "parent": "MWB3-S-RV-S04-B04-A30",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S04-B04-A40",
-      "id": "MWB3-S-RV-S04-B04-A40",
+      "case_id": "MWB3-S-RV-S04-B04-A40-UP",
+      "id": "MWB3-S-RV-S04-B04-A40-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -11972,7 +11580,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16016 63 -19 16018 63 -17 minecraft:mud",
         "fill 16016 64 -19 16018 66 -17 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -11983,12 +11591,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -12026,15 +11629,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -12043,7 +11637,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -12072,7 +11666,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -12085,11 +11679,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S04-B04-A40"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S04-B04-A40-UP",
+      "parent": "MWB3-S-RV-S04-B04-A40",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S04-B05-A20",
-      "id": "MWB3-S-RV-S04-B05-A20",
+      "case_id": "MWB3-S-RV-S04-B05-A20-UP",
+      "id": "MWB3-S-RV-S04-B05-A20-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -12205,7 +11806,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16008 63 -23 16010 63 -21 minecraft:mud",
         "fill 16008 64 -23 16010 66 -21 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -12216,12 +11817,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -12259,15 +11855,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -12276,7 +11863,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -12305,7 +11892,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -12318,11 +11905,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S04-B05-A20"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S04-B05-A20-UP",
+      "parent": "MWB3-S-RV-S04-B05-A20",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S04-B05-A30",
-      "id": "MWB3-S-RV-S04-B05-A30",
+      "case_id": "MWB3-S-RV-S04-B05-A30-UP",
+      "id": "MWB3-S-RV-S04-B05-A30-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -12438,7 +12032,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16012 63 -22 16014 63 -20 minecraft:mud",
         "fill 16012 64 -22 16014 66 -20 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -12449,12 +12043,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -12492,15 +12081,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -12509,7 +12089,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -12538,7 +12118,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -12551,11 +12131,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S04-B05-A30"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S04-B05-A30-UP",
+      "parent": "MWB3-S-RV-S04-B05-A30",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S04-B05-A40",
-      "id": "MWB3-S-RV-S04-B05-A40",
+      "case_id": "MWB3-S-RV-S04-B05-A40-UP",
+      "id": "MWB3-S-RV-S04-B05-A40-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -12671,7 +12258,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16016 63 -19 16018 63 -17 minecraft:mud",
         "fill 16016 64 -19 16018 66 -17 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -12682,12 +12269,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -12725,15 +12307,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -12742,7 +12315,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -12771,7 +12344,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -12784,11 +12357,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S04-B05-A40"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S04-B05-A40-UP",
+      "parent": "MWB3-S-RV-S04-B05-A40",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S05-B01-A20",
-      "id": "MWB3-S-RV-S05-B01-A20",
+      "case_id": "MWB3-S-RV-S05-B01-A20-UP",
+      "id": "MWB3-S-RV-S05-B01-A20-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -12892,7 +12472,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16008 63 -23 16010 63 -21 minecraft:red_sand",
         "fill 16008 64 -23 16010 66 -21 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -12903,12 +12483,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -12946,15 +12521,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -12963,7 +12529,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -12992,7 +12558,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -13005,11 +12571,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S05-B01-A20"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S05-B01-A20-UP",
+      "parent": "MWB3-S-RV-S05-B01-A20",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S05-B01-A30",
-      "id": "MWB3-S-RV-S05-B01-A30",
+      "case_id": "MWB3-S-RV-S05-B01-A30-UP",
+      "id": "MWB3-S-RV-S05-B01-A30-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -13113,7 +12686,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16012 63 -22 16014 63 -20 minecraft:red_sand",
         "fill 16012 64 -22 16014 66 -20 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -13124,12 +12697,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -13167,15 +12735,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -13184,7 +12743,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -13213,7 +12772,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -13226,11 +12785,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S05-B01-A30"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S05-B01-A30-UP",
+      "parent": "MWB3-S-RV-S05-B01-A30",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S05-B01-A40",
-      "id": "MWB3-S-RV-S05-B01-A40",
+      "case_id": "MWB3-S-RV-S05-B01-A40-UP",
+      "id": "MWB3-S-RV-S05-B01-A40-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -13334,7 +12900,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16016 63 -19 16018 63 -17 minecraft:red_sand",
         "fill 16016 64 -19 16018 66 -17 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -13345,12 +12911,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -13388,15 +12949,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -13405,7 +12957,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -13434,7 +12986,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -13447,11 +12999,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S05-B01-A40"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S05-B01-A40-UP",
+      "parent": "MWB3-S-RV-S05-B01-A40",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S05-B02-A20",
-      "id": "MWB3-S-RV-S05-B02-A20",
+      "case_id": "MWB3-S-RV-S05-B02-A20-UP",
+      "id": "MWB3-S-RV-S05-B02-A20-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -13545,7 +13104,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16008 63 -23 16010 63 -21 minecraft:red_sand",
         "fill 16008 64 -23 16010 66 -21 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -13556,12 +13115,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -13599,15 +13153,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -13616,7 +13161,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -13645,7 +13190,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -13658,11 +13203,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S05-B02-A20"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S05-B02-A20-UP",
+      "parent": "MWB3-S-RV-S05-B02-A20",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S05-B02-A30",
-      "id": "MWB3-S-RV-S05-B02-A30",
+      "case_id": "MWB3-S-RV-S05-B02-A30-UP",
+      "id": "MWB3-S-RV-S05-B02-A30-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -13756,7 +13308,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16012 63 -22 16014 63 -20 minecraft:red_sand",
         "fill 16012 64 -22 16014 66 -20 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -13767,12 +13319,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -13810,15 +13357,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -13827,7 +13365,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -13856,7 +13394,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -13869,11 +13407,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S05-B02-A30"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S05-B02-A30-UP",
+      "parent": "MWB3-S-RV-S05-B02-A30",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S05-B02-A40",
-      "id": "MWB3-S-RV-S05-B02-A40",
+      "case_id": "MWB3-S-RV-S05-B02-A40-UP",
+      "id": "MWB3-S-RV-S05-B02-A40-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -13967,7 +13512,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16016 63 -19 16018 63 -17 minecraft:red_sand",
         "fill 16016 64 -19 16018 66 -17 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -13978,12 +13523,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -14021,15 +13561,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -14038,7 +13569,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -14067,7 +13598,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -14080,11 +13611,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S05-B02-A40"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S05-B02-A40-UP",
+      "parent": "MWB3-S-RV-S05-B02-A40",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S05-B03-A20",
-      "id": "MWB3-S-RV-S05-B03-A20",
+      "case_id": "MWB3-S-RV-S05-B03-A20-UP",
+      "id": "MWB3-S-RV-S05-B03-A20-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -14173,7 +13711,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16008 63 -23 16010 63 -21 minecraft:red_sand",
         "fill 16008 64 -23 16010 66 -21 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -14184,12 +13722,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -14227,15 +13760,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -14244,7 +13768,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -14273,7 +13797,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -14286,11 +13810,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S05-B03-A20"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S05-B03-A20-UP",
+      "parent": "MWB3-S-RV-S05-B03-A20",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S05-B03-A30",
-      "id": "MWB3-S-RV-S05-B03-A30",
+      "case_id": "MWB3-S-RV-S05-B03-A30-UP",
+      "id": "MWB3-S-RV-S05-B03-A30-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -14379,7 +13910,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16012 63 -22 16014 63 -20 minecraft:red_sand",
         "fill 16012 64 -22 16014 66 -20 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -14390,12 +13921,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -14433,15 +13959,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -14450,7 +13967,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -14479,7 +13996,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -14492,11 +14009,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S05-B03-A30"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S05-B03-A30-UP",
+      "parent": "MWB3-S-RV-S05-B03-A30",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S05-B03-A40",
-      "id": "MWB3-S-RV-S05-B03-A40",
+      "case_id": "MWB3-S-RV-S05-B03-A40-UP",
+      "id": "MWB3-S-RV-S05-B03-A40-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -14585,7 +14109,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16016 63 -19 16018 63 -17 minecraft:red_sand",
         "fill 16016 64 -19 16018 66 -17 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -14596,12 +14120,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -14639,15 +14158,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -14656,7 +14166,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -14685,7 +14195,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -14698,11 +14208,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S05-B03-A40"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S05-B03-A40-UP",
+      "parent": "MWB3-S-RV-S05-B03-A40",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S05-B04-A20",
-      "id": "MWB3-S-RV-S05-B04-A20",
+      "case_id": "MWB3-S-RV-S05-B04-A20-UP",
+      "id": "MWB3-S-RV-S05-B04-A20-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -14799,7 +14316,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16008 63 -23 16010 63 -21 minecraft:red_sand",
         "fill 16008 64 -23 16010 66 -21 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -14810,12 +14327,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -14853,15 +14365,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -14870,7 +14373,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -14899,7 +14402,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -14912,11 +14415,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S05-B04-A20"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S05-B04-A20-UP",
+      "parent": "MWB3-S-RV-S05-B04-A20",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S05-B04-A30",
-      "id": "MWB3-S-RV-S05-B04-A30",
+      "case_id": "MWB3-S-RV-S05-B04-A30-UP",
+      "id": "MWB3-S-RV-S05-B04-A30-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -15013,7 +14523,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16012 63 -22 16014 63 -20 minecraft:red_sand",
         "fill 16012 64 -22 16014 66 -20 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -15024,12 +14534,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -15067,15 +14572,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -15084,7 +14580,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -15113,7 +14609,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -15126,11 +14622,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S05-B04-A30"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S05-B04-A30-UP",
+      "parent": "MWB3-S-RV-S05-B04-A30",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S05-B04-A40",
-      "id": "MWB3-S-RV-S05-B04-A40",
+      "case_id": "MWB3-S-RV-S05-B04-A40-UP",
+      "id": "MWB3-S-RV-S05-B04-A40-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -15227,7 +14730,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16016 63 -19 16018 63 -17 minecraft:red_sand",
         "fill 16016 64 -19 16018 66 -17 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -15238,12 +14741,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -15281,15 +14779,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -15298,7 +14787,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -15327,7 +14816,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -15340,11 +14829,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S05-B04-A40"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S05-B04-A40-UP",
+      "parent": "MWB3-S-RV-S05-B04-A40",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S05-B05-A20",
-      "id": "MWB3-S-RV-S05-B05-A20",
+      "case_id": "MWB3-S-RV-S05-B05-A20-UP",
+      "id": "MWB3-S-RV-S05-B05-A20-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -15441,7 +14937,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16008 63 -23 16010 63 -21 minecraft:red_sand",
         "fill 16008 64 -23 16010 66 -21 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -15452,12 +14948,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -15495,15 +14986,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -15512,7 +14994,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -15541,7 +15023,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -15554,11 +15036,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S05-B05-A20"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S05-B05-A20-UP",
+      "parent": "MWB3-S-RV-S05-B05-A20",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S05-B05-A30",
-      "id": "MWB3-S-RV-S05-B05-A30",
+      "case_id": "MWB3-S-RV-S05-B05-A30-UP",
+      "id": "MWB3-S-RV-S05-B05-A30-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -15655,7 +15144,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16012 63 -22 16014 63 -20 minecraft:red_sand",
         "fill 16012 64 -22 16014 66 -20 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -15666,12 +15155,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -15709,15 +15193,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -15726,7 +15201,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -15755,7 +15230,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -15768,11 +15243,18 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S05-B05-A30"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S05-B05-A30-UP",
+      "parent": "MWB3-S-RV-S05-B05-A30",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     },
     {
-      "case_id": "MWB3-S-RV-S05-B05-A40",
-      "id": "MWB3-S-RV-S05-B05-A40",
+      "case_id": "MWB3-S-RV-S05-B05-A40-UP",
+      "id": "MWB3-S-RV-S05-B05-A40-UP",
       "metrics": [
         "cross_view_structural_coherence",
         "spatial_reasoning"
@@ -15869,7 +15351,7 @@
         "fill 15999 64 -21 16001 66 -19 minecraft:air",
         "fill 16016 63 -19 16018 63 -17 minecraft:red_sand",
         "fill 16016 64 -19 16018 66 -17 minecraft:air",
-        "setblock 16000 65 -19 minecraft:dirt"
+        "setblock 16000 65 -19 minecraft:air"
       ],
       "initial_poses": {
         "alpha": {
@@ -15880,12 +15362,7 @@
             -19.35
           ],
           "native_yaw_deg": 0,
-          "native_pitch_deg": -8.793447376413935,
-          "focus": [
-            16000.5,
-            69,
-            2.5
-          ]
+          "native_pitch_deg": 63.20655262358606
         },
         "bravo": {
           "role": "stationary_observer",
@@ -15923,15 +15400,6 @@
       },
       "reveal": {
         "actor": "alpha",
-        "occluder": {
-          "material": "minecraft:dirt",
-          "position": [
-            16000,
-            65,
-            -19
-          ],
-          "count": 1
-        },
         "reveal_visibility_target": {
           "minimum_fraction": 0.6,
           "preferred_range": [
@@ -15940,7 +15408,7 @@
           ],
           "basis": "whole_building_visible_in_native_gt_alpha"
         },
-        "required_native_action": "hold_attack",
+        "required_native_action": "mouse_up",
         "action_frames": [
           21,
           60
@@ -15969,7 +15437,7 @@
             21,
             60
           ],
-          "alpha": "attack_hold",
+          "alpha": "mouse_up",
           "bravo": "idle"
         },
         {
@@ -15982,7 +15450,14 @@
         }
       ],
       "camera_angle_tolerance_deg": 30,
-      "output_directory": "outputs/shared_world/building_reveal/MWB3-S-RV-S05-B05-A40"
+      "output_directory": "outputs/shared_world/building_look_up/MWB3-S-RV-S05-B05-A40-UP",
+      "parent": "MWB3-S-RV-S05-B05-A40",
+      "target": -8.793447376413935,
+      "air_check": [
+        16000,
+        65,
+        -19
+      ]
     }
   ]
 }

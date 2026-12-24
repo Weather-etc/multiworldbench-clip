@@ -119,11 +119,11 @@ The suite macro-averages placement and destruction. This is an **end-to-end shar
 
 ## Cross-view structural coherence
 
-At frames 80/100/120, judge four binary questions: occluder removed, target revealed, same building as GT, and same building across A/B. Majority-vote each question, then take their minimum. One failed requirement gives zero.
+At frames 80/100/120, judge four binary questions: camera raised from the ground, at least about 60% of the target visible, same building as GT, and same building across A/B. Judge the camera movement independently of building identity. Majority-vote each question, then take their minimum. One failed requirement gives zero.
 
 ## Spatial reasoning
 
-Visual prerequisites require removal, reveal, and identity relative to GT. Failure gives zero. When these pass:
+Spatial scoring requires a raised camera, a visible target and a match to the reference building. Failure gives zero. When these pass:
 
 ```text
 area score = 100 × min(predicted area, GT area) / max(predicted area, GT area)

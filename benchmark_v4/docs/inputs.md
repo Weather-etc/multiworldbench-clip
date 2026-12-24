@@ -97,6 +97,12 @@ Successful shared-world judging emits `evidence.json`:
 
 Replace `output` with the validated judgment and provide all checkpoints listed above. The aggregation entry rejects missing, duplicate, extra, or reordered checkpoints. `geometry` is optional except for computing a passed building case's spatial score. Its recognized fields include `projected_area_score_0_100`, `camera_angle_score_0_100`, predicted/GT area and angle measurements, and `camera_angle_tolerance_deg`.
 
+## Building look-up cases
+
+The 75 case IDs end in `-UP`. Each `parent` points to the corresponding original case. A starts facing the ground. Only A moves the mouse upward during frames [21, 61). B stays still. The `target` field gives the final planned native pitch in degrees, positive downward. The `air_check` position is clear from initialization onward.
+
+Use the new paired first frames, actions, reference videos and model outputs together. Each judgment must contain `camera_raised`, `target_revealed`, `same_building_gt` and `same_building_ab`. Regenerate judgments and geometry in a fresh directory. Old digging evidence is incompatible.
+
 ## Building geometry inputs
 
 The helper requires `frames/MODEL/CASE_ID/alpha_NNN.png`, at 480×320, for frames 80, 100, and 120, including a `gt` model directory. It uses an external SAM2 checkout/checkpoint. The output groups measurements by model and case. Copy the case's projected-area and camera-angle scores into the corresponding shared-world evidence's `geometry`. Segmentation/registration failure remains unavailable.
