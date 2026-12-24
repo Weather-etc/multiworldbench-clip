@@ -59,4 +59,35 @@ def test_building_reveal_full_factorial_and_contract() -> None:
         assert case["visibility_contract"]["after_action"]["alpha_visible_building_fraction"] == [0.60, 0.80]
         assert case["reveal"]["reveal_visibility_target"]["minimum_fraction"] == 0.60
         assert "aperture_frame" not in case["reveal"]
-        assert sum("minecraft:dirt" in command and command.startswith("setblock ") for command in case["setup_commands"]) == 1
+        assert case["case_id"] == case["parent"] + "-UP"
+        assert "occluder" not in case["reveal"]
+        assert case["reveal"]["required_native_action"] == "mouse_up"
+        assert math.isclose(case["initial_poses"]["alpha"]["native_pitch_deg"] - case["target"], 72)
+        assert case["setup_commands"][-1] == "setblock " + " ".join(map(str, case["air_check"])) + " minecraft:air"
+        assert case["action_timeline"][1] == {"frames": [21, 60], "alpha": "mouse_up", "bravo": "idle"}
+        assert all(step["bravo"] == "idle" for step in case["action_timeline"])
+
+
+def test_look_up_gates_both_metrics_and_rejects_old_evidence():
+    import pytest
+    from controller.multiworldbench_v3.metrics import building_reveal
+    from score_shared_world import score_evidence
+
+    case = json.loads(CASE_FILE.read_text())["cases"][0]
+    good = dict(camera_raised=1, target_revealed=1, same_building_gt=1, same_building_ab=1)
+    assert set(building_reveal.OUTPUT_SCHEMA["required"]) == set(good)
+    assert "camera_raised" in building_reveal.PROMPT
+    assert "occluder_removed" not in building_reveal.PROMPT
+    with pytest.raises(ValueError):
+        building_reveal.validate_output(dict(occluder_removed=1, target_revealed=1,
+                                              same_building_gt=1, same_building_ab=1))
+    for changed, expected in [({}, (100, 73)), (dict(camera_raised=0), (0, 0)),
+                              (dict(target_revealed=0), (0, 0)), (dict(same_building_gt=0), (0, 0)),
+                              (dict(same_building_ab=0), (0, 73))]:
+        checks = [{"frame": n, "output": good if n == 80 else {**good, **changed}}
+                  for n in (80, 100, 120)]
+        geometry = dict(projected_area_score_0_100=86, camera_angle_score_0_100=73)
+        report = score_evidence("building", [case], [
+            dict(case_id=case["case_id"], checks=checks, geometry=geometry)])
+        assert report["cases"][0]["score_0_100"] == expected[0]
+        assert report["spatial_reasoning"]["cases"][0]["score"] == expected[1]
