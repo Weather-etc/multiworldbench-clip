@@ -59,10 +59,13 @@ def sparse_error(ref,trial,channel):
     if channel=='translation':return float(np.linalg.norm(q-p,axis=1).mean()/max(np.linalg.norm(np.diff(p,axis=0),axis=1).sum(),DEFAULT_NORMALIZATION_FLOORS[channel]))
     return float(rotation_magnitude(np.einsum('nji,njk->nik',r,s)).mean()/max(np.deg2rad(rotation_steps(r).sum()),np.deg2rad(DEFAULT_NORMALIZATION_FLOORS[channel])))
 
-def main(run, calibration_path=None, apply_calibration=True, estimator="dpvo", all_models=False, consistency_threshold=0.60, output_dir=None, estimates_root=None, selected_models=None, pose_gap_seconds=0.0, fairness="nate"):
+def main(run, calibration_path=None, apply_calibration=True, estimator="dpvo", all_models=False, consistency_threshold=0.60, output_dir=None, estimates_root=None, selected_models=None, pose_gap_seconds=None, fairness="nate"):
     calibration=json.loads(calibration_path.read_text()) if calibration_path else None
     models=tuple(selected_models) if selected_models else (("gt",) if calibration and not all_models else MODELS)
     specs=json.loads((run/'cases.json').read_text())['cases']
+    if pose_gap_seconds is None and estimator != 'mcv':
+        pose_gap_seconds = 0.0
+    interpolate = pose_gap_seconds is None or pose_gap_seconds > 0
     if output_dir is not None:out=Path(output_dir)
     elif estimator=='mcv':out=run/'report_mcv_replenishment'
     elif all_models and calibration:out=run/'report_dpvo_comparison_holdout'
@@ -95,7 +98,7 @@ def main(run, calibration_path=None, apply_calibration=True, estimator="dpvo", a
                 n=len(poses[role]);v=int(masks[role].sum())
                 item['frames'][role]={'valid':v,'total':n,'ratio':v/n,'first_initialized_frame':ev['first_initialized_frame'],'excluded_frames':np.where(~masks[role])[0].tolist(),'source_sha256':digest(folder/(role+'_result.json'))}
                 totals[model][role][0]+=v;totals[model][role][1]+=n
-            if pose_gap_seconds > 0:
+            if interpolate:
                 if estimator != 'mcv':raise ValueError('short-gap interpolation currently supports MCV only')
                 from controller.multiworldbench_v3.engines.pose_short_gap import fill_action_gaps
                 windows=list(spec['fairness_windows'])
@@ -229,8 +232,13 @@ def main(run, calibration_path=None, apply_calibration=True, estimator="dpvo", a
             'then average active channels and actions.')
     payload['policy']['single_agent_control_consistency']={'definition':'WBench repeated trajectory cnATE translation+rotation','threshold':consistency_threshold,'threshold_status':'provisional_mwb_policy','failure':'not_evaluable; never zero or perfect'}
     if estimator=='mcv':payload['policy']['scale']='known-map PnP metric coordinates; no extra GT motion scaling';payload['policy']['valid']='successful current-frame official MCV PnP with finite pose; no interpolation';payload['policy']['point_replenishment']=True
-    if pose_gap_seconds > 0:
-        payload['policy']['pose_interpolation']={'max_missing_seconds':pose_gap_seconds,'max_missing_frames_at_20fps':int(pose_gap_seconds*20+1e-9),'translation':'linear','rotation':'quaternion SLERP','scope':'within individual action windows; original reliable anchors only; no extrapolation; static noise unchanged','coverage':'frames.valid remains observed; usable_with_interpolation includes filled poses'}
+    if interpolate:
+        from controller.multiworldbench_v3.engines.pose_short_gap import DEFAULT_MAX_GAP_FRAMES
+        frames20 = DEFAULT_MAX_GAP_FRAMES if pose_gap_seconds is None else int(pose_gap_seconds*20+1e-9)
+        limit = f'{frames20} frames' if pose_gap_seconds is None else f'{pose_gap_seconds:g}s'
+        payload['policy']['pose_interpolation']={'max_missing_seconds':pose_gap_seconds,'max_missing_frames_at_20fps':frames20,'translation':'linear','rotation':'quaternion SLERP','scope':'within individual action windows; original reliable anchors only; no extrapolation; static noise unchanged','coverage':'frames.valid remains observed; usable_with_interpolation includes filled poses'}
+        if pose_gap_seconds is None:
+            payload['policy']['pose_interpolation']['max_missing_frames'] = DEFAULT_MAX_GAP_FRAMES
         payload['policy']['valid']='finite successful MCV observation, or bounded short-gap interpolation explicitly labeled separately'
     if calibration:payload['calibration']={'config_sha256':digest(calibration_path),'config_path':str(calibration_path),'applied':apply_calibration}
     assert digest(run/'cases.json')==source_hash
@@ -240,7 +248,7 @@ def main(run, calibration_path=None, apply_calibration=True, estimator="dpvo", a
     page='<meta charset="utf-8"><title>Navigation V4 scores</title><style>body{font:16px system-ui;margin:30px}td,th{padding:10px;border-bottom:1px solid #ddd}table{border-collapse:collapse}</style><h1>Navigation V4 scores</h1>'
     page+=f'<p>{len(specs)} cases. Scores: 0–1. Unavailable evidence is excluded; adequately observed motion-response failures receive zero. Isolation takes the minimum across both translation and rotation, target roles and partner conditions, without repeat-error subtraction. Consistency threshold: {consistency_threshold}.</p>'
     page+='<p>MCV uses known-map units with no GT motion scaling. Observed coverage excludes interpolated poses. See JSON for usable coverage, windows, exclusions and evidence. Different models may use different valid intervals.</p>'
-    if pose_gap_seconds>0:page+=f'<p>Optional within-action interpolation enabled: maximum missing duration {pose_gap_seconds:g}s; no extrapolation or static-baseline filling.</p>'
+    if interpolate:page+=f'<p>Interpolation covers gaps of up to {limit} between observed poses within a single action window. Static baselines are unchanged.</p>'
     page+='<table><tr><th>Model</th><th>Control isolation</th><th>Motion fairness</th><th>Observed frames</th><th>Coverage</th></tr>'
     for m,s in summary.items():
         cells=[m]
@@ -262,4 +270,4 @@ if __name__=='__main__':
     assert longest_run([False,True,True,False,True])==(1,3)
     assert longest_run([False,False])==(0,0)
     assert longest_run([True,True,True])==(0,3)
-    p=argparse.ArgumentParser();p.add_argument('--pose-gap-seconds',type=float,default=0.0);p.add_argument('--run',type=Path,required=True);p.add_argument('--calibration',type=Path);p.add_argument('--no-apply-calibration',action='store_true');p.add_argument('--estimator',choices=['dpvo','mcv'],default='dpvo');p.add_argument('--all-models',action='store_true');p.add_argument('--models',nargs='+',choices=MODELS);p.add_argument('--consistency-threshold',type=float,default=0.60);p.add_argument('--output-dir',type=Path);p.add_argument('--estimates-root',type=Path);args=p.parse_args();main(args.run,args.calibration,not args.no_apply_calibration,args.estimator,args.all_models,args.consistency_threshold,args.output_dir,args.estimates_root,args.models,args.pose_gap_seconds)
+    p=argparse.ArgumentParser();p.add_argument('--pose-gap-seconds',type=float);p.add_argument('--run',type=Path,required=True);p.add_argument('--calibration',type=Path);p.add_argument('--no-apply-calibration',action='store_true');p.add_argument('--estimator',choices=['dpvo','mcv'],default='dpvo');p.add_argument('--all-models',action='store_true');p.add_argument('--models',nargs='+',choices=MODELS);p.add_argument('--consistency-threshold',type=float,default=0.60);p.add_argument('--output-dir',type=Path);p.add_argument('--estimates-root',type=Path);args=p.parse_args();main(args.run,args.calibration,not args.no_apply_calibration,args.estimator,args.all_models,args.consistency_threshold,args.output_dir,args.estimates_root,args.models,args.pose_gap_seconds)

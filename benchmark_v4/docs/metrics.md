@@ -8,7 +8,7 @@ MCV reconstructs camera poses using map-anchored 2D–3D correspondences. Tracki
 
 For isolation, comparison offsets must be valid across the repeated windows of the **target** role. At least three offsets and three valid initial-idle samples are required; the other role's pose is not needed to compare that target. Fairness uses the longest jointly valid continuous A/B interval of each same-action window, with at least three frames. Missing support is unavailable.
 
-Optional `--pose-gap-seconds` fills bounded internal gaps within an action window using linear translation and quaternion SLERP between reliable anchors. It does not extrapolate, alter static-noise samples, or change observed-frame coverage. The released default is zero.
+By default, both MCV navigation metrics fill gaps of one or two consecutive frames between observed poses within the same action window. Translation uses linear interpolation and rotation uses quaternion SLERP. This leaves static-noise samples and observed-frame coverage unchanged. Use `--pose-gap-seconds` to override the limit in seconds or `--pose-gap-seconds 0` to disable interpolation.
 
 ## Single-agent control consistency
 

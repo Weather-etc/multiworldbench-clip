@@ -36,7 +36,7 @@ python score_navigation.py --run /path/to/run \
   --models gt solaris gamma mineworld
 ```
 
-The MCV baseline uses 480p tracking, replenishment, robust tracking, and backward recovery. Geometry is propagated through recorded resize/crop transforms. The scorer requires replenishment metadata; poses are never rescaled using future engine trajectories. Invalid poses remain invalid. `--pose-gap-seconds` is an optional diagnostic setting; **the released default is 0**. Report any use of gap filling separately, including observed and usable frame coverage.
+The MCV baseline uses 480p tracking, replenishment, robust tracking, and backward recovery. Geometry is propagated through recorded resize/crop transforms. The scorer requires replenishment metadata. It never rescales poses using future engine trajectories. Both navigation metrics fill gaps of at most **two consecutive frames** by default. Each gap must have observed poses on both sides within the same action window. Translation uses linear interpolation and rotation uses quaternion SLERP. Static baselines and raw tracking records remain unchanged. The report separates observed and usable frames. Use `--pose-gap-seconds 0` to reproduce the previous protocol or specify a duration for a diagnostic run.
 
 Isolation always evaluates translation and rotation and takes their minimum. Its single-agent consistency threshold is 0.60, and repeated-action error is not subtracted. Fairness scores the commanded channels and takes the minimum of their active features. See [formulas and gates](docs/metrics.md).
 

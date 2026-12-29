@@ -8,7 +8,7 @@ from controller.multiworldbench_v3.engines import control_isolation_pose as e
 class NewScoringTests(unittest.TestCase):
     def response(self, angles=None, x=None):
         n=20;p=np.repeat(np.eye(4)[None],n,axis=0)
-        if angles is not None:p[:,:3,:3]=Rotation.from_euler("y",angles,degrees=True).as_matrix()
+        if angles is not None:p[:,:3,:3]=Rotation.from_euler("y",np.asarray(angles)[:,None],degrees=True).as_matrix()
         if x is not None:p[:,0,3]=x
         r=f.trajectory_response(p,1)
         r["response_thresholds"]={"translation":.01,"rotation":.1}

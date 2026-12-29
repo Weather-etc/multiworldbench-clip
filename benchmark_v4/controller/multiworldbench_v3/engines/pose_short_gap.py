@@ -2,11 +2,13 @@
 import numpy as np
 from .rotation import interpolate_rotations
 
-def fill_action_gaps(poses, valid, windows, fps=20, max_gap_seconds=0.15):
+DEFAULT_MAX_GAP_FRAMES = 2
+
+def fill_action_gaps(poses, valid, windows, fps=20, max_gap_seconds=None):
     output=np.array(poses, dtype=float, copy=True)
     observed=np.asarray(valid, dtype=bool) & np.isfinite(output).all(axis=(1,2))
     filled=np.zeros(len(output), dtype=bool)
-    limit=int(np.floor(fps*max_gap_seconds+1e-9))
+    limit=DEFAULT_MAX_GAP_FRAMES if max_gap_seconds is None else int(np.floor(fps*max_gap_seconds+1e-9))
     for lo,hi in windows:
         lo,hi=max(0,int(lo)),min(len(output),int(hi))
         anchors=np.flatnonzero(observed[lo:hi])+lo
